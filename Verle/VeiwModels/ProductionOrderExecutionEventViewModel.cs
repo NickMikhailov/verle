@@ -8,7 +8,7 @@ namespace Verle.ViewModels
 
         public DateTime OccurredAt { get; set; }
 
-        public int ExecutionStatusId { get; set; }
+        public long ExecutionStatusId { get; set; }
 
         public string StatusName { get; set; } = string.Empty;
 

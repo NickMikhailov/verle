@@ -6,7 +6,7 @@ namespace Verle.ViewModels;
 
 public class CounterpartFormViewModel
 {
-    public int Id { get; set; }
+    public long Id { get; set; }
 
     [Required(ErrorMessage = "Введите ID контрагента из 1С.")]
     [StringLength(100)]
@@ -23,7 +23,7 @@ public class CounterpartFormViewModel
     public string Name { get; set; } = string.Empty;
 
     [Display(Name = "Клиент")]
-    public int? SelectedCounterpartGroupId { get; set; }
+    public long? SelectedCounterpartGroupId { get; set; }
 
     [ValidateNever]
     public IEnumerable<SelectListItem> CounterpartGroupOptions { get; set; }

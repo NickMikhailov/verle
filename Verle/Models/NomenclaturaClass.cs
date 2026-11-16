@@ -1,25 +1,20 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Verle.Models
+namespace Verle.Models;
+
+public class NomenclaturaClass
 {
-    [Table("nomenclaturaClass")]
-    public class NomenclaturaClass
-    {
-        [Key]
-        [Column("id")]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int Id { get; set; }
+    [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+    public long Id { get; set; }
 
-        [Column("name")]
-        [Required(ErrorMessage = "Введите название класса")]
-        [StringLength(
-            100,
-            ErrorMessage = "Название не должно превышать 100 символов")]
-        [Display(Name = "Название класса")]
-        public string Name { get; set; } = string.Empty;
+    [Required(ErrorMessage = "Введите название класса")]
+    [StringLength(255, ErrorMessage = "Название не должно превышать 255 символов")]
+    [Display(Name = "Название класса")]
+    public string Name { get; set; } = string.Empty;
 
-        public ICollection<NomenclaturaClassLink> NomenclaturaLinks
-        { get; set; } = new List<NomenclaturaClassLink>();
-    }
+    public long? ParentId { get; set; }
+    public NomenclaturaClass? Parent { get; set; }
+    public ICollection<NomenclaturaClass> Children { get; set; } = new List<NomenclaturaClass>();
 }

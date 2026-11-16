@@ -149,7 +149,7 @@ namespace Verle.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        private bool BrandGroupExists(int id)
+        private bool BrandGroupExists(long id)
         {
             return _context.BrandGroups.Any(e => e.Id == id);
         }

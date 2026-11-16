@@ -195,28 +195,6 @@ public class SalesController : Controller
                 })
                 .ToListAsync(cancellationToken);
 
-            options.SkuClassOptions = await _context.SkuClasses
-                .AsNoTracking()
-                .OrderBy(x => x.Name)
-                .ThenBy(x => x.Id)
-                .Select(x => new SelectListItem
-                {
-                    Value = x.Id.ToString(),
-                    Text = x.Name
-                })
-                .ToListAsync(cancellationToken);
-
-            options.ProductTypeOptions = await _context.ProductTypes
-                .AsNoTracking()
-                .OrderBy(x => x.Name)
-                .ThenBy(x => x.Id)
-                .Select(x => new SelectListItem
-                {
-                    Value = x.Id.ToString(),
-                    Text = x.Name
-                })
-                .ToListAsync(cancellationToken);
-
             options.BrandOptions = await _context.Brands
                 .AsNoTracking()
                 .OrderBy(x => x.Name)

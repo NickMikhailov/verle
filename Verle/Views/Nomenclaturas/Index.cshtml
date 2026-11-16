@@ -63,46 +63,13 @@
                         </td>
 
                         <td>
-                            @if (item.ClassLink?.NomenclaturaClass is null)
+                            @if (item.NomenclaturaClass is null)
                             {
                                 <span class="text-muted">—</span>
                             }
                             else
                             {
-                                @item.ClassLink.NomenclaturaClass.Name
-                            }
-                        </td>
-
-                        <td>
-                            @if (item.SkuClassLink?.SkuClass is null)
-                            {
-                                <span class="text-muted">—</span>
-                            }
-                            else
-                            {
-                                @item.SkuClassLink.SkuClass.Name
-                            }
-                        </td>
-
-                        <td>
-                            @if (item.ProductTypeLink?.ProductType is null)
-                            {
-                                <span class="text-muted">—</span>
-                            }
-                            else
-                            {
-                                @item.ProductTypeLink.ProductType.Name
-                            }
-                        </td>
-
-                        <td>
-                            @if (item.BrandLink?.Brand is null)
-                            {
-                                <span class="text-muted">—</span>
-                            }
-                            else
-                            {
-                                @item.BrandLink.Brand.Name
+                                @item.NomenclaturaClass.Name
                             }
                         </td>
 

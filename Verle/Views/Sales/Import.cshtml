@@ -267,44 +267,6 @@
                             </td>
 
                             <td>
-                                <select name="SelectedSkuClassId"
-                                        class="form-select form-select-sm"
-                                        aria-label="Класс SKU для @item.Id1C"
-                                        disabled>
-                                    
-
-                                    <option value="">— Не выбран —</option>
-
-                                    @foreach (var option in Model.NomenclaturaOptions.SkuClassOptions)
-                                    {
-                                        <option value="@option.Value">
-                                            @option.Text
-                                        </option>
-                                    }
-                                </select>
-                                <div class="form-text"
-                                     data-sku-class-hint>
-                                    Класс SKU доступен только для класса «Товар».
-                                </div>
-                            </td>
-
-                            <td>
-                                <select name="SelectedProductTypeId"
-                                        class="form-select form-select-sm"
-                                        aria-label="Тип продукта для @item.Id1C">
-
-                                    <option value="">— Не выбран —</option>
-
-                                    @foreach (var option in Model.NomenclaturaOptions.ProductTypeOptions)
-                                    {
-                                        <option value="@option.Value">
-                                            @option.Text
-                                        </option>
-                                    }
-                                </select>
-                            </td>
-
-                            <td>
                                 <select name="SelectedBrandId"
                                         class="form-select form-select-sm"
                                         aria-label="Бренд для @item.Id1C">

@@ -3,21 +3,18 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Verle.Models;
 
-[Table("brand")]
 public class Brand
 {
     [Key]
-    [Column("id")]
-    public int Id { get; set; }
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+    public long Id { get; set; }
 
     [Required]
     [StringLength(255)]
-    [Display(Name = "Бренд")]
-    [Column("name")]
+    [Display(Name = "Название")]
     public string Name { get; set; } = string.Empty;
 
-    public ICollection<NomenclaturaBrandLink> NomenclaturaLinks { get; set; }
-        = new List<NomenclaturaBrandLink>();
+    public long BrandGroupId { get; set; }
 
-    public BrandBrandGroupLink? BrandGroupLink { get; set; }
+    public BrandGroup BrandGroup { get; set; } = null!;
 }

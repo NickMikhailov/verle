@@ -1,24 +1,24 @@
-﻿using System.ComponentModel.DataAnnotations;
-using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Verle.Models
+namespace Verle.Models;
+
+public class Position
 {
-    public class Position
-    {
-        public int Id { get; set; }
+    [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+    public long Id { get; set; }
 
-        [Required(ErrorMessage = "Введите название должности.")]
-        [StringLength(
-            100,
-            ErrorMessage = "Название не должно превышать 100 символов.")]
-        [Display(Name = "Должность")]
-        public string Name { get; set; } = string.Empty;
+    [Required(ErrorMessage = "Введите название должности.")]
+    [StringLength(100, ErrorMessage = "Название не должно превышать 100 символов.")]
+    [Display(Name = "Должность")]
+    public string Name { get; set; } = string.Empty;
 
-        [Range(1, int.MaxValue, ErrorMessage = "Выберите отдел.")]
-        [Display(Name = "Отдел")]
-        public int DivisionId { get; set; }
+    [Range(1, long.MaxValue, ErrorMessage = "Выберите отдел.")]
+    [Display(Name = "Отдел")]
+    public long DivisionId { get; set; }
 
-        [ValidateNever]
-        public Division Division { get; set; } = null!;
-    }
+    [ValidateNever]
+    public Division Division { get; set; } = null!;
 }

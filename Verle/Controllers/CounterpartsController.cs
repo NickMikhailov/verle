@@ -463,7 +463,7 @@ namespace Verle.Controllers
             Counterpart counterpart,
             CounterpartFormViewModel model)
         {
-            if (model.SelectedCounterpartGroupId is int groupId)
+            if (model.SelectedCounterpartGroupId is long groupId)
             {
                 if (counterpart.CounterpartGroupLink is null)
                 {

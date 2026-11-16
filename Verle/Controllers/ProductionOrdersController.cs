@@ -24,10 +24,10 @@ namespace Verle.Controllers
         private const int FactCorrectionStatusId = 7;
 
         // ID класса SKU «Готовая продукция».
-        private const int ProductSkuClassId = 1;
+        private const long ProductNomenclaturaClassId = 1;
 
         // ID класса SKU «Полуфабрикат».
-        private const int SemiproductSkuClassId = 2;
+        private const long SemiproductNomenclaturaClassId = 2;
 
         private readonly VerleContext _context;
 
@@ -572,8 +572,8 @@ namespace Verle.Controllers
                 expectedLastEventId);
         }
         private async Task<IActionResult> ChangeExecutionStateAsync(
-    int id,
-    int nextExecutionStatusId,
+    long id,
+    long nextExecutionStatusId,
     long? expectedLastEventId,
     bool isStart = false)
         {
@@ -772,7 +772,7 @@ namespace Verle.Controllers
         //
         // Блокировка строки заказа сериализует действия над одним заказом:
         // второй запрос ждёт окончания первого и затем проверяет новое состояние.
-        private async Task<ProductionOrder?> LockOrderAsync(int id)
+        private async Task<ProductionOrder?> LockOrderAsync(long id)
         {
             var orders = await _context.ProductionOrders
                 .FromSqlInterpolated($@"
@@ -787,7 +787,7 @@ namespace Verle.Controllers
         }
 
         private IActionResult RedirectToExecutionWithError(
-            int id,
+            long id,
             string message)
         {
             TempData["ErrorMessage"] = message;
@@ -801,7 +801,7 @@ namespace Verle.Controllers
         // Факт и введённый комментарий не изменяет.
         private async Task FillExecutionHistoryAsync(
             ProductionOrderExecutionViewModel model,
-            int orderId)
+            long orderId)
         {
             var events = await _context.ProductionOrderExecutionEvents
                 .AsNoTracking()
@@ -1221,7 +1221,7 @@ namespace Verle.Controllers
 
         // Для сохранения исполнения нужен отслеживаемый объект.
         private Task<ProductionOrder?> GetOrderForExecutionAsync(
-            int id)
+            long id)
         {
             return QueryWithReferences()
                 .Include(x => x.Status)
@@ -1240,11 +1240,11 @@ namespace Verle.Controllers
         {
             return _context.Set<Nomenclatura>()
                 .Where(x =>
-                    x.SkuClassLink != null &&
-                    (x.SkuClassLink.SkuClass.Id
-                        == SemiproductSkuClassId ||
-                    x.SkuClassLink.SkuClass.Id
-                        ==ProductSkuClassId));
+                    x.NomenclaturaClass != null &&
+                    (x.NomenclaturaClass.Id
+                        == SemiproductNomenclaturaClassId ||
+                    x.NomenclaturaClass.Id
+                        ==ProductNomenclaturaClassId));
         }
 
         // Справочники для формы редактирования.

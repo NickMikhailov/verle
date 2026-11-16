@@ -1,11 +1,10 @@
-﻿namespace Verle.ViewModels
-{
-    public class UpdateProductionOrderPlanRequest
-    {
-        public int Id { get; set; }
+﻿namespace Verle.ViewModels;
 
-        // Передаём строкой, чтобы при сохранении decimal
-        // не терять точность через JavaScript Number.
-        public string? Plan { get; set; }
-    }
+public class UpdateProductionOrderPlanRequest
+{
+    public long Id { get; set; }
+
+    // Передаём строкой, чтобы при сохранении decimal
+    // не терять точность через JavaScript Number.
+    public string? Plan { get; set; }
 }

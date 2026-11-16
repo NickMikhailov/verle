@@ -1,16 +1,19 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Verle.Models;
 
 public class ProductionSpecification
 {
-    public int Id { get; set; }
+    [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+    public long Id { get; set; }
 
     [Display(Name = "Производимая номенклатура")]
-    public int NomenclaturaIdOutput { get; set; }
+    public long NomenclaturaIdOutput { get; set; }
 
     [Display(Name = "Входной компонент")]
-    public int NomenclaturaIdInput { get; set; }
+    public long NomenclaturaIdInput { get; set; }
 
     [Display(Name = "Количество компонента")]
     public decimal QuantityInput { get; set; }

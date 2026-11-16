@@ -27,10 +27,7 @@ namespace Verle.Controllers
         private IQueryable<Nomenclatura> QueryWithLinks()
         {
             return _context.Nomenclaturas
-                .Include(x => x.ClassLink)
-                .Include(x => x.SkuClassLink)
-                .Include(x => x.ProductTypeLink)
-                .Include(x => x.BrandLink);
+                .Include(x => x.NomenclaturaClass);
         }
 
         // Запрос для списка, просмотра и удаления.
@@ -38,17 +35,7 @@ namespace Verle.Controllers
         private IQueryable<Nomenclatura> QueryWithClassifications()
         {
             return _context.Nomenclaturas
-                .Include(x => x.ClassLink)
-                    .ThenInclude(x => x!.NomenclaturaClass)
-
-                .Include(x => x.SkuClassLink)
-                    .ThenInclude(x => x!.SkuClass)
-
-                .Include(x => x.ProductTypeLink)
-                    .ThenInclude(x => x!.ProductType)
-
-                .Include(x => x.BrandLink)
-                    .ThenInclude(x => x!.Brand);
+                .Include(x => x.NomenclaturaClass);
         }
 
         // GET: Nomenclaturas
@@ -129,8 +116,6 @@ namespace Verle.Controllers
                 Id1C = NormalizeId1C(model.Id1C)!
             };
 
-            ApplyClassifications(item, model);
-
             _context.Nomenclaturas.Add(item);
 
             try
@@ -179,9 +164,6 @@ namespace Verle.Controllers
                 Name = NormalizeName(model.Name),
                 Id1C = NormalizeId1C(model.Id1C)!
             };
-
-            // То же назначение классификаций, что и в Create.
-            ApplyClassifications(item, model);
 
             _context.Nomenclaturas.Add(item);
 
@@ -261,16 +243,7 @@ namespace Verle.Controllers
                 Id1C = item.Id1C,
 
                 SelectedClassId =
-                    item.ClassLink?.NomenclaturaClassId,
-
-                SelectedSkuClassId =
-                    item.SkuClassLink?.SkuClassId,
-
-                SelectedProductTypeId =
-                    item.ProductTypeLink?.ProductTypeId,
-
-                SelectedBrandId =
-                    item.BrandLink?.BrandId
+                    item.NomenclaturaClassId,
             };
 
             await FillOptionsAsync(model);
@@ -321,8 +294,6 @@ namespace Verle.Controllers
 
             item.Name = NormalizeName(model.Name);
             item.Id1C = NormalizeId1C(model.Id1C)!;
-
-            ApplyClassifications(item, model);
 
             try
             {
@@ -457,40 +428,6 @@ namespace Verle.Controllers
                 nameof(NomenclaturaClass.Name),
                 model.SelectedClassId);
 
-            var skuClasses = await _context.SkuClasses
-                .AsNoTracking()
-                .OrderBy(x => x.Name)
-                .ThenBy(x => x.Id)
-                .Select(x => new
-                {
-                    x.Id,
-                    x.Name
-                })
-                .ToListAsync();
-
-            model.SkuClassOptions = new SelectList(
-                skuClasses,
-                nameof(SkuClass.Id),
-                nameof(SkuClass.Name),
-                model.SelectedSkuClassId);
-
-            var productTypes = await _context.ProductTypes
-                .AsNoTracking()
-                .OrderBy(x => x.Name)
-                .ThenBy(x => x.Id)
-                .Select(x => new
-                {
-                    x.Id,
-                    x.Name
-                })
-                .ToListAsync();
-
-            model.ProductTypeOptions = new SelectList(
-                productTypes,
-                nameof(ProductType.Id),
-                nameof(ProductType.Name),
-                model.SelectedProductTypeId);
-
             var brands = await _context.Brands
                 .AsNoTracking()
                 .OrderBy(x => x.Name)
@@ -520,27 +457,8 @@ namespace Verle.Controllers
 
             if (!isGoods)
             {
-                model.SelectedSkuClassId = null;
-
-                // При повторном отображении формы Tag Helpers берут
-                // отправленное значение из ModelState раньше, чем из модели.
-                // Удаляем его, чтобы старый SKU не появился снова.
-                ModelState.Remove(
-                    nameof(NomenclaturaFormViewModel.SelectedSkuClassId));
-            }
-
-            var isFinishedProduct =
-                isGoods &&
-                model.SelectedSkuClassId == FinishedProductSkuClassId;
-
-            if (!isFinishedProduct)
-            {
-                model.SelectedProductTypeId = null;
                 model.SelectedBrandId = null;
-
-                ModelState.Remove(
-                    nameof(NomenclaturaFormViewModel.SelectedProductTypeId));
-
+                
                 ModelState.Remove(
                     nameof(NomenclaturaFormViewModel.SelectedBrandId));
             }
@@ -581,7 +499,7 @@ namespace Verle.Controllers
                 }
             }
 
-            if (model.SelectedClassId is int classId)
+            if (model.SelectedClassId is long classId)
             {
                 var exists = await _context.NomenclaturaClasses
                     .AnyAsync(x => x.Id == classId);
@@ -594,33 +512,7 @@ namespace Verle.Controllers
                 }
             }
 
-            if (model.SelectedSkuClassId is int skuClassId)
-            {
-                var exists = await _context.SkuClasses
-                    .AnyAsync(x => x.Id == skuClassId);
-
-                if (!exists)
-                {
-                    ModelState.AddModelError(
-                        nameof(model.SelectedSkuClassId),
-                        "Выбранный класс SKU не существует.");
-                }
-            }
-
-            if (model.SelectedProductTypeId is int productTypeId)
-            {
-                var exists = await _context.ProductTypes
-                    .AnyAsync(x => x.Id == productTypeId);
-
-                if (!exists)
-                {
-                    ModelState.AddModelError(
-                        nameof(model.SelectedProductTypeId),
-                        "Выбранный тип продукта не существует.");
-                }
-            }
-
-            if (model.SelectedBrandId is int brandId)
+            if (model.SelectedBrandId is long brandId)
             {
                 var exists = await _context.Brands
                     .AnyAsync(x => x.Id == brandId);
@@ -648,113 +540,6 @@ namespace Verle.Controllers
             }
 
             return await query.AnyAsync();
-        }
-
-        // Добавляет классификации при создании,
-        // изменяет их при редактировании
-        // и удаляет связь при выборе пустого значения.
-        private void ApplyClassifications(
-            Nomenclatura item,
-            NomenclaturaFormViewModel model)
-        {
-            NormalizeClassifications(model);
-            // Основной класс номенклатуры.
-            if (model.SelectedClassId is int classId)
-            {
-                if (item.ClassLink is null)
-                {
-                    item.ClassLink = new NomenclaturaClassLink
-                    {
-                        Nomenclatura = item,
-                        NomenclaturaClassId = classId
-                    };
-                }
-                else
-                {
-                    item.ClassLink.NomenclaturaClassId = classId;
-                }
-            }
-            else if (item.ClassLink is not null)
-            {
-                _context.NomenclaturaClassLinks.Remove(
-                    item.ClassLink);
-
-                item.ClassLink = null;
-            }
-
-            // Класс SKU.
-            if (model.SelectedSkuClassId is int skuClassId)
-            {
-                if (item.SkuClassLink is null)
-                {
-                    item.SkuClassLink = new NomenclaturaSkuClassLink
-                    {
-                        Nomenclatura = item,
-                        SkuClassId = skuClassId
-                    };
-                }
-                else
-                {
-                    item.SkuClassLink.SkuClassId = skuClassId;
-                }
-            }
-            else if (item.SkuClassLink is not null)
-            {
-                _context.NomenclaturaSkuClassLinks.Remove(
-                    item.SkuClassLink);
-
-                item.SkuClassLink = null;
-            }
-
-            // Тип продукта.
-            if (model.SelectedProductTypeId is int productTypeId)
-            {
-                if (item.ProductTypeLink is null)
-                {
-                    item.ProductTypeLink =
-                        new NomenclaturaProductTypeLink
-                        {
-                            Nomenclatura = item,
-                            ProductTypeId = productTypeId
-                        };
-                }
-                else
-                {
-                    item.ProductTypeLink.ProductTypeId =
-                        productTypeId;
-                }
-            }
-            else if (item.ProductTypeLink is not null)
-            {
-                _context.NomenclaturaProductTypeLinks.Remove(
-                    item.ProductTypeLink);
-
-                item.ProductTypeLink = null;
-            }
-
-            // Бренд.
-            if (model.SelectedBrandId is int brandId)
-            {
-                if (item.BrandLink is null)
-                {
-                    item.BrandLink = new NomenclaturaBrandLink
-                    {
-                        Nomenclatura = item,
-                        BrandId = brandId
-                    };
-                }
-                else
-                {
-                    item.BrandLink.BrandId = brandId;
-                }
-            }
-            else if (item.BrandLink is not null)
-            {
-                _context.NomenclaturaBrandLinks.Remove(
-                    item.BrandLink);
-
-                item.BrandLink = null;
-            }
         }
 
         // Обработка ошибки сохранения.

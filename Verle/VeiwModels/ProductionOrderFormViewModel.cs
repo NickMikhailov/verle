@@ -5,7 +5,7 @@ namespace Verle.ViewModels
 {
     public class ProductionOrderFormViewModel
     {
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         [Display(Name = "ID заказа в 1С")]
         public string? Id1C { get; set; }
@@ -15,10 +15,10 @@ namespace Verle.ViewModels
         public DateOnly? OrderDate { get; set; }
 
         [Display(Name = "Номенклатура")]
-        public int? NomenclaturaId { get; set; }
+        public long? NomenclaturaId { get; set; }
 
         [Display(Name = "Смена")]
-        public int? ShiftId { get; set; }
+        public long? ShiftId { get; set; }
 
         [Display(Name = "Комментарий")]
         public string? Comment { get; set; }

@@ -3,15 +3,13 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Verle.Models;
 
-[Table("counterpartGroupSalesChannel")]
 public class CounterpartGroupSalesChannelLink
 {
     [Key]
-    [Column("counterpartGroupId")]
-    public int CounterpartGroupId { get; set; }
+    [DatabaseGenerated(DatabaseGeneratedOption.None)]
+    public long CounterpartGroupId { get; set; }
 
-    [Column("salesChannelId")]
-    public int SalesChannelId { get; set; }
+    public long SalesChannelId { get; set; }
 
     public CounterpartGroup CounterpartGroup { get; set; } = null!;
 

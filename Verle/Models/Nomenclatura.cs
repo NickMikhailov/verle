@@ -1,35 +1,29 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Verle.Models
+namespace Verle.Models;
+
+public class Nomenclatura
 {
-    [Table("nomenclatura")]
-    public class Nomenclatura
-    {
-        [Key]
-        [Column("id")]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int Id { get; set; }
+    [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+    public long Id { get; set; }
 
-        [Display(Name = "ID в 1С")]
-        [StringLength(100)]
-        [Column("id1C")]
-        public string Id1C { get; set; }
+    [Required]
+    [Display(Name = "ID в 1С")]
+    [StringLength(100)]
+    public string Id1C { get; set; } = string.Empty;
 
-        [Column("name")]
-        [Required(ErrorMessage = "Введите название")]
-        [StringLength(
-            200,
-            ErrorMessage = "Название не должно превышать 200 символов")]
-        [Display(Name = "Название")]
-        public string Name { get; set; } = string.Empty;
+    [Required(ErrorMessage = "Введите название")]
+    [StringLength(200, ErrorMessage = "Название не должно превышать 200 символов")]
+    [Display(Name = "Название")]
+    public string Name { get; set; } = string.Empty;
 
-        public NomenclaturaClassLink? ClassLink { get; set; }
-        
-        public NomenclaturaSkuClassLink? SkuClassLink { get; set; }
+    public long NomenclaturaClassId { get; set; }
 
-        public NomenclaturaProductTypeLink? ProductTypeLink { get; set; }
+    public NomenclaturaClass NomenclaturaClass { get; set; } = null!;
 
-        public NomenclaturaBrandLink? BrandLink { get; set; }
-    }
+    public long? BrandId { get; set; }
+
+    public Brand? Brand { get; set; } = null!;
 }

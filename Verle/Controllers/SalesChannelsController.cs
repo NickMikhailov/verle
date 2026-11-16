@@ -149,7 +149,7 @@ namespace Verle.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        private bool SalesChannelExists(int id)
+        private bool SalesChannelExists(long id)
         {
             return _context.SalesChannels.Any(e => e.Id == id);
         }

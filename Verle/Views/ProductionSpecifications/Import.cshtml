@@ -171,33 +171,6 @@
 
                 <div class="col-md-6 col-lg-3">
                     <label class="form-label w-100">
-                        Класс SKU
-                        <select name="SelectedSkuClassId"
-                                asp-items="Model.Options.SkuClassOptions"
-                                class="form-select"
-                                disabled>
-                            <option value="">— Не выбран —</option>
-                        </select>
-                    </label>
-                    <div class="form-text"
-                         data-sku-class-hint>
-                        Класс SKU доступен только для класса «Товар».
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-3">
-                    <label class="form-label w-100">
-                        Тип продукта
-                        <select name="SelectedProductTypeId"
-                                asp-items="Model.Options.ProductTypeOptions"
-                                class="form-select">
-                            <option value="">— Не выбран —</option>
-                        </select>
-                    </label>
-                </div>
-
-                <div class="col-md-6 col-lg-3">
-                    <label class="form-label w-100">
                         Бренд
                         <select name="SelectedBrandId"
                                 asp-items="Model.Options.BrandOptions"

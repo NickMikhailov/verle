@@ -12,27 +12,31 @@ using Verle.Data;
 namespace Verle.Migrations
 {
     [DbContext(typeof(VerleContext))]
-    [Migration("20261109120506_AddExecutionEventComment")]
-    partial class AddExecutionEventComment
+    [Migration("20261115182555_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.32")
+                .HasAnnotation("ProductVersion", "10.0.9")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
             modelBuilder.Entity("Verle.Models.Brand", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("BrandGroupId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("brand_group_id");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -40,36 +44,23 @@ namespace Verle.Migrations
                         .HasColumnType("character varying(255)")
                         .HasColumnName("name");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_brands");
 
-                    b.ToTable("brand", (string)null);
-                });
+                    b.HasIndex("BrandGroupId")
+                        .HasDatabaseName("ix_brands_brand_group_id");
 
-            modelBuilder.Entity("Verle.Models.BrandBrandGroupLink", b =>
-                {
-                    b.Property<int>("BrandId")
-                        .HasColumnType("integer")
-                        .HasColumnName("brandId");
-
-                    b.Property<int>("BrandGroupId")
-                        .HasColumnType("integer")
-                        .HasColumnName("brandGroupId");
-
-                    b.HasKey("BrandId");
-
-                    b.HasIndex("BrandGroupId");
-
-                    b.ToTable("brandBrandGroup", (string)null);
+                    b.ToTable("brands", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.BrandGroup", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -77,30 +68,31 @@ namespace Verle.Migrations
                         .HasColumnType("character varying(255)")
                         .HasColumnName("name");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_brand_groups");
 
-                    b.ToTable("brandGroup", (string)null);
+                    b.ToTable("brand_groups", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.Counterpart", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("INN")
                         .HasMaxLength(12)
                         .HasColumnType("character varying(12)")
-                        .HasColumnName("INN");
+                        .HasColumnName("inn");
 
                     b.Property<string>("Id1C")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
-                        .HasColumnName("id1C");
+                        .HasColumnName("id1c");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -108,40 +100,43 @@ namespace Verle.Migrations
                         .HasColumnType("character varying(255)")
                         .HasColumnName("name");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_counterparts");
 
                     b.HasIndex("Id1C")
                         .IsUnique()
                         .HasDatabaseName("ux_counterpart_id1c");
 
-                    b.ToTable("counterpart", (string)null);
+                    b.ToTable("counterparts", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.CounterpartCounterpartGroupLink", b =>
                 {
-                    b.Property<int>("CounterpartId")
-                        .HasColumnType("integer")
-                        .HasColumnName("counterpartId");
+                    b.Property<long>("CounterpartId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("counterpart_id");
 
-                    b.Property<int>("CounterpartGroupId")
-                        .HasColumnType("integer")
-                        .HasColumnName("counterpartGroupId");
+                    b.Property<long>("CounterpartGroupId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("counterpart_group_id");
 
-                    b.HasKey("CounterpartId");
+                    b.HasKey("CounterpartId")
+                        .HasName("pk_counterpart_counterpart_group_links");
 
-                    b.HasIndex("CounterpartGroupId");
+                    b.HasIndex("CounterpartGroupId")
+                        .HasDatabaseName("ix_counterpart_counterpart_group_links_counterpart_group_id");
 
-                    b.ToTable("counterpartCounterpartGroup", (string)null);
+                    b.ToTable("counterpart_counterpart_group_links", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.CounterpartGroup", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -149,36 +144,39 @@ namespace Verle.Migrations
                         .HasColumnType("character varying(255)")
                         .HasColumnName("name");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_counterpart_groups");
 
-                    b.ToTable("counterpartGroup", (string)null);
+                    b.ToTable("counterpart_groups", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.CounterpartGroupSalesChannelLink", b =>
                 {
-                    b.Property<int>("CounterpartGroupId")
-                        .HasColumnType("integer")
-                        .HasColumnName("counterpartGroupId");
+                    b.Property<long>("CounterpartGroupId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("counterpart_group_id");
 
-                    b.Property<int>("SalesChannelId")
-                        .HasColumnType("integer")
-                        .HasColumnName("salesChannelId");
+                    b.Property<long>("SalesChannelId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("sales_channel_id");
 
-                    b.HasKey("CounterpartGroupId");
+                    b.HasKey("CounterpartGroupId")
+                        .HasName("pk_counterpart_group_sales_channel_links");
 
-                    b.HasIndex("SalesChannelId");
+                    b.HasIndex("SalesChannelId")
+                        .HasDatabaseName("ix_counterpart_group_sales_channel_links_sales_channel_id");
 
-                    b.ToTable("counterpartGroupSalesChannel", (string)null);
+                    b.ToTable("counterpart_group_sales_channel_links", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.Department", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -186,23 +184,24 @@ namespace Verle.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("name");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_departments");
 
-                    b.ToTable("department", (string)null);
+                    b.ToTable("departments", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.Division", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
-                    b.Property<int>("DepartmentId")
-                        .HasColumnType("integer")
-                        .HasColumnName("departmentId");
+                    b.Property<long>("DepartmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("department_id");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -210,27 +209,28 @@ namespace Verle.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("name");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_divisions");
 
                     b.HasIndex("DepartmentId", "Name")
                         .IsUnique()
                         .HasDatabaseName("UX_Division_DepartmentId_Name");
 
-                    b.ToTable("division", (string)null);
+                    b.ToTable("divisions", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.Employee", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<DateOnly>("HireDate")
                         .HasColumnType("date")
-                        .HasColumnName("hireDate");
+                        .HasColumnName("hire_date");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -243,9 +243,9 @@ namespace Verle.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("patronymic");
 
-                    b.Property<int>("PositionId")
-                        .HasColumnType("integer")
-                        .HasColumnName("positionId");
+                    b.Property<long>("PositionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("position_id");
 
                     b.Property<string>("Surname")
                         .IsRequired()
@@ -253,21 +253,23 @@ namespace Verle.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("surname");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_employees");
 
-                    b.HasIndex("PositionId");
+                    b.HasIndex("PositionId")
+                        .HasDatabaseName("ix_employees_position_id");
 
-                    b.ToTable("employee", (string)null);
+                    b.ToTable("employees", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.Equipment", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<double>("Capacity")
                         .HasColumnType("double precision")
@@ -275,28 +277,30 @@ namespace Verle.Migrations
 
                     b.Property<DateOnly>("CommissioningDate")
                         .HasColumnType("date")
-                        .HasColumnName("commissioningDate");
+                        .HasColumnName("commissioning_date");
 
                     b.Property<string>("EquipmentName")
                         .IsRequired()
                         .HasColumnType("text")
-                        .HasColumnName("name");
+                        .HasColumnName("equipment_name");
 
-                    b.Property<int>("UnitId")
-                        .HasColumnType("integer")
-                        .HasColumnName("unit");
+                    b.Property<long>("UnitId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("unit_id");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_equipments");
 
-                    b.HasIndex("UnitId");
+                    b.HasIndex("UnitId")
+                        .HasDatabaseName("ix_equipments_unit_id");
 
-                    b.ToTable("equipment", (string)null);
+                    b.ToTable("equipments", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.ExecutionStatus", b =>
                 {
-                    b.Property<int>("Id")
-                        .HasColumnType("integer")
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
                     b.Property<string>("Code")
@@ -311,29 +315,31 @@ namespace Verle.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("name");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_execution_statuses");
 
                     b.HasIndex("Code")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasDatabaseName("ix_execution_statuses_code");
 
-                    b.ToTable("executionStatus", (string)null);
+                    b.ToTable("execution_statuses", (string)null);
 
                     b.HasData(
                         new
                         {
-                            Id = 1,
+                            Id = 1L,
                             Code = "InProgress",
                             Name = "В работе"
                         },
                         new
                         {
-                            Id = 2,
+                            Id = 2L,
                             Code = "Downtime",
                             Name = "Простой"
                         },
                         new
                         {
-                            Id = 3,
+                            Id = 3L,
                             Code = "Finished",
                             Name = "Выполнение завершено"
                         });
@@ -341,50 +347,55 @@ namespace Verle.Migrations
 
             modelBuilder.Entity("Verle.Models.LegalEntity", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("FullName")
                         .IsRequired()
                         .HasMaxLength(300)
                         .HasColumnType("character varying(300)")
-                        .HasColumnName("fullName");
+                        .HasColumnName("full_name");
 
                     b.Property<string>("INN")
                         .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("character varying(10)")
-                        .HasColumnName("INN");
+                        .HasColumnName("inn");
 
                     b.Property<string>("ShortName")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
-                        .HasColumnName("shortName");
+                        .HasColumnName("short_name");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_legal_entities");
 
-                    b.ToTable("legalEntity", (string)null);
+                    b.ToTable("legal_entities", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.Nomenclatura", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long?>("BrandId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("brand_id");
 
                     b.Property<string>("Id1C")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
-                        .HasColumnName("id1C");
+                        .HasColumnName("id1c");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -392,40 +403,34 @@ namespace Verle.Migrations
                         .HasColumnType("character varying(200)")
                         .HasColumnName("name");
 
-                    b.HasKey("Id");
+                    b.Property<long>("NomenclaturaClassId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("nomenclatura_class_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_nomenclaturas");
+
+                    b.HasIndex("BrandId")
+                        .HasDatabaseName("ix_nomenclaturas_brand_id");
 
                     b.HasIndex("Id1C")
                         .IsUnique()
                         .HasDatabaseName("ux_nomenclatura_id1c");
 
-                    b.ToTable("nomenclatura", (string)null);
-                });
+                    b.HasIndex("NomenclaturaClassId")
+                        .HasDatabaseName("ix_nomenclaturas_nomenclatura_class_id");
 
-            modelBuilder.Entity("Verle.Models.NomenclaturaBrandLink", b =>
-                {
-                    b.Property<int>("NomenclaturaId")
-                        .HasColumnType("integer")
-                        .HasColumnName("nomenclaturaId");
-
-                    b.Property<int>("BrandId")
-                        .HasColumnType("integer")
-                        .HasColumnName("brandId");
-
-                    b.HasKey("NomenclaturaId");
-
-                    b.HasIndex("BrandId");
-
-                    b.ToTable("nomenclaturaBrand", (string)null);
+                    b.ToTable("nomenclaturas", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.NomenclaturaClass", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -433,70 +438,27 @@ namespace Verle.Migrations
                         .HasColumnType("character varying(255)")
                         .HasColumnName("name");
 
-                    b.HasKey("Id");
+                    b.Property<long?>("ParentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("parent_id");
 
-                    b.ToTable("nomenclaturaClass", (string)null);
-                });
+                    b.HasKey("Id")
+                        .HasName("pk_nomenclatura_classes");
 
-            modelBuilder.Entity("Verle.Models.NomenclaturaClassLink", b =>
-                {
-                    b.Property<int>("NomenclaturaId")
-                        .HasColumnType("integer")
-                        .HasColumnName("nomenclaturaId");
+                    b.HasIndex("ParentId")
+                        .HasDatabaseName("ix_nomenclatura_classes_parent_id");
 
-                    b.Property<int>("NomenclaturaClassId")
-                        .HasColumnType("integer")
-                        .HasColumnName("nomenclaturaClassId");
-
-                    b.HasKey("NomenclaturaId");
-
-                    b.HasIndex("NomenclaturaClassId");
-
-                    b.ToTable("nomenclaturaClassLink", (string)null);
-                });
-
-            modelBuilder.Entity("Verle.Models.NomenclaturaProductTypeLink", b =>
-                {
-                    b.Property<int>("NomenclaturaId")
-                        .HasColumnType("integer")
-                        .HasColumnName("nomenclaturaId");
-
-                    b.Property<int>("ProductTypeId")
-                        .HasColumnType("integer")
-                        .HasColumnName("productTypeId");
-
-                    b.HasKey("NomenclaturaId");
-
-                    b.HasIndex("ProductTypeId");
-
-                    b.ToTable("nomenclaturaProductType", (string)null);
-                });
-
-            modelBuilder.Entity("Verle.Models.NomenclaturaSkuClassLink", b =>
-                {
-                    b.Property<int>("NomenclaturaId")
-                        .HasColumnType("integer")
-                        .HasColumnName("nomenclaturaId");
-
-                    b.Property<int>("SkuClassId")
-                        .HasColumnType("integer")
-                        .HasColumnName("skuClassId");
-
-                    b.HasKey("NomenclaturaId");
-
-                    b.HasIndex("SkuClassId");
-
-                    b.ToTable("nomenclaturaSkuClass", (string)null);
+                    b.ToTable("nomenclatura_classes", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.OfficeLocation", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -508,17 +470,18 @@ namespace Verle.Migrations
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
-                        .HasColumnName("shortName");
+                        .HasColumnName("short_name");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_office_locations");
 
-                    b.ToTable("officeLocation", (string)null);
+                    b.ToTable("office_locations", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.OrderStatus", b =>
                 {
-                    b.Property<int>("Id")
-                        .HasColumnType("integer")
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
                     b.Property<string>("Name")
@@ -527,63 +490,28 @@ namespace Verle.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("name");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_order_statuses");
 
                     b.HasIndex("Name")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasDatabaseName("ix_order_statuses_name");
 
-                    b.ToTable("orderStatus", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Name = "Редактируется"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Name = "Создан"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Name = "На исполнении"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Name = "На утверждении мастера"
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Name = "На утверждении операционистом"
-                        },
-                        new
-                        {
-                            Id = 6,
-                            Name = "Выполнен"
-                        },
-                        new
-                        {
-                            Id = 7,
-                            Name = "На корректировке факта"
-                        });
+                    b.ToTable("order_statuses", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.Position", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
-                    b.Property<int>("DivisionId")
-                        .HasColumnType("integer")
-                        .HasColumnName("divisionId");
+                    b.Property<long>("DivisionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("division_id");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -591,103 +519,89 @@ namespace Verle.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("name");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_positions");
 
                     b.HasIndex("DivisionId", "Name")
                         .IsUnique()
                         .HasDatabaseName("UX_Position_DivisionId_Name");
 
-                    b.ToTable("position", (string)null);
-                });
-
-            modelBuilder.Entity("Verle.Models.ProductType", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasColumnName("id");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)")
-                        .HasColumnName("name");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("productType", (string)null);
+                    b.ToTable("positions", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.ProductionOrder", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Comment")
                         .HasColumnType("text")
                         .HasColumnName("comment");
 
-                    b.Property<int?>("EquipmentId")
-                        .HasColumnType("integer")
-                        .HasColumnName("equipmentId");
+                    b.Property<long?>("EquipmentId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("equipment_id");
 
                     b.Property<string>("Id1C")
                         .HasColumnType("text")
-                        .HasColumnName("id1C");
+                        .HasColumnName("id1c");
 
-                    b.Property<int?>("NomenclaturaId")
-                        .HasColumnType("integer")
-                        .HasColumnName("nomenclaturaId");
+                    b.Property<long?>("NomenclaturaId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("nomenclatura_id");
 
                     b.Property<DateOnly?>("OrderDate")
                         .HasColumnType("date")
-                        .HasColumnName("orderDate");
+                        .HasColumnName("order_date");
 
                     b.Property<decimal?>("Plan")
                         .HasPrecision(18, 3)
                         .HasColumnType("numeric(18,3)")
                         .HasColumnName("plan");
 
-                    b.Property<int?>("ShiftId")
+                    b.Property<long?>("ShiftId")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasDefaultValue(1)
-                        .HasColumnName("shift");
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("shift_id");
 
-                    b.Property<int>("StatusId")
+                    b.Property<long>("StatusId")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasDefaultValue(1)
-                        .HasColumnName("statusId");
+                        .HasColumnType("bigint")
+                        .HasDefaultValue(1L)
+                        .HasColumnName("status_id");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_production_orders");
 
-                    b.HasIndex("EquipmentId");
+                    b.HasIndex("EquipmentId")
+                        .HasDatabaseName("ix_production_orders_equipment_id");
 
                     b.HasIndex("Id1C")
                         .IsUnique()
                         .HasDatabaseName("UX_DripSemiproductOrders_id1C");
 
-                    b.HasIndex("NomenclaturaId");
+                    b.HasIndex("NomenclaturaId")
+                        .HasDatabaseName("ix_production_orders_nomenclatura_id");
 
-                    b.HasIndex("ShiftId");
+                    b.HasIndex("ShiftId")
+                        .HasDatabaseName("ix_production_orders_shift_id");
 
-                    b.HasIndex("StatusId");
+                    b.HasIndex("StatusId")
+                        .HasDatabaseName("ix_production_orders_status_id");
 
-                    b.ToTable("productionOrder", (string)null);
+                    b.ToTable("production_orders", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.ProductionOrderExecution", b =>
                 {
-                    b.Property<int>("OrderId")
-                        .HasColumnType("integer")
-                        .HasColumnName("orderId");
+                    b.Property<long>("OrderId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("order_id");
 
                     b.Property<decimal>("Actual")
                         .HasPrecision(18, 3)
@@ -698,9 +612,10 @@ namespace Verle.Migrations
                         .HasColumnType("text")
                         .HasColumnName("comment");
 
-                    b.HasKey("OrderId");
+                    b.HasKey("OrderId")
+                        .HasName("pk_production_order_executions");
 
-                    b.ToTable("productionOrderExecution", (string)null);
+                    b.ToTable("production_order_executions", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.ProductionOrderExecutionEvent", b =>
@@ -717,56 +632,59 @@ namespace Verle.Migrations
                         .HasColumnType("character varying(1000)")
                         .HasColumnName("comment");
 
-                    b.Property<int>("ExecutionStatusId")
-                        .HasColumnType("integer")
-                        .HasColumnName("executionStatusId");
+                    b.Property<long>("ExecutionStatusId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("execution_status_id");
 
                     b.Property<DateTime>("OccurredAt")
                         .HasColumnType("timestamp with time zone")
-                        .HasColumnName("occurredAt");
+                        .HasColumnName("occurred_at");
 
-                    b.Property<int>("OrderId")
-                        .HasColumnType("integer")
-                        .HasColumnName("orderId");
+                    b.Property<long>("OrderId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("order_id");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_production_order_execution_events");
 
-                    b.HasIndex("ExecutionStatusId");
+                    b.HasIndex("ExecutionStatusId")
+                        .HasDatabaseName("ix_production_order_execution_events_execution_status_id");
 
                     b.HasIndex("OrderId", "Id")
                         .HasDatabaseName("IX_executionEvent_orderId_id");
 
-                    b.ToTable("productionOrderExecutionEvent", (string)null);
+                    b.ToTable("production_order_execution_events", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.ProductionSpecification", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
-                    b.Property<int>("NomenclaturaIdInput")
-                        .HasColumnType("integer")
-                        .HasColumnName("nomenclaturaIdInput");
+                    b.Property<long>("NomenclaturaIdInput")
+                        .HasColumnType("bigint")
+                        .HasColumnName("nomenclatura_id_input");
 
-                    b.Property<int>("NomenclaturaIdOutput")
-                        .HasColumnType("integer")
-                        .HasColumnName("nomenclaturaIdOutput");
+                    b.Property<long>("NomenclaturaIdOutput")
+                        .HasColumnType("bigint")
+                        .HasColumnName("nomenclatura_id_output");
 
                     b.Property<decimal>("QuantityInput")
                         .HasPrecision(18, 6)
                         .HasColumnType("numeric(18,6)")
-                        .HasColumnName("quantityInput");
+                        .HasColumnName("quantity_input");
 
                     b.Property<decimal>("QuantityOutput")
                         .HasPrecision(18, 6)
                         .HasColumnType("numeric(18,6)")
-                        .HasColumnName("quantityOutput");
+                        .HasColumnName("quantity_output");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_production_specifications");
 
                     b.HasIndex("NomenclaturaIdInput")
                         .HasDatabaseName("IX_productionSpecifications_nomenclaturaIdInput");
@@ -774,22 +692,22 @@ namespace Verle.Migrations
                     b.HasIndex("NomenclaturaIdOutput")
                         .HasDatabaseName("IX_productionSpecifications_nomenclaturaIdOutput");
 
-                    b.ToTable("productionSpecification", null, t =>
+                    b.ToTable("production_specifications", null, t =>
                         {
-                            t.HasCheckConstraint("CK_productionSpecifications_quantityInput_positive", "\"quantityInput\" > 0");
+                            t.HasCheckConstraint("CK_productionSpecifications_quantityInput_positive", "quantity_input > 0");
 
-                            t.HasCheckConstraint("CK_productionSpecifications_quantityOutput_positive", "\"quantityOutput\" > 0");
+                            t.HasCheckConstraint("CK_productionSpecifications_quantityOutput_positive", "quantity_output > 0");
                         });
                 });
 
             modelBuilder.Entity("Verle.Models.ProductionUnit", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -797,75 +715,76 @@ namespace Verle.Migrations
                         .HasColumnType("character varying(150)")
                         .HasColumnName("name");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_production_units");
 
                     b.HasIndex("Name")
                         .IsUnique()
                         .HasDatabaseName("UX_productionUnits_name");
 
-                    b.ToTable("productionUnit", (string)null);
+                    b.ToTable("production_units", (string)null);
 
                     b.HasData(
                         new
                         {
-                            Id = 1,
+                            Id = 1L,
                             Name = "Обжарка"
                         },
                         new
                         {
-                            Id = 2,
+                            Id = 2L,
                             Name = "Фасовка зерна (ручка)"
                         },
                         new
                         {
-                            Id = 3,
+                            Id = 3L,
                             Name = "Фасовка зерна (СИА)"
                         },
                         new
                         {
-                            Id = 4,
+                            Id = 4L,
                             Name = "ПФ капсулы"
                         },
                         new
                         {
-                            Id = 5,
+                            Id = 5L,
                             Name = "ПФ Дрипы"
                         },
                         new
                         {
-                            Id = 6,
+                            Id = 6L,
                             Name = "Сборка ГП"
                         });
                 });
 
             modelBuilder.Entity("Verle.Models.Sale", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<double>("Cost")
                         .HasColumnType("double precision")
                         .HasColumnName("cost");
 
-                    b.Property<int>("CounterpartId")
-                        .HasColumnType("integer")
-                        .HasColumnName("counterpartId");
+                    b.Property<long>("CounterpartId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("counterpart_id");
 
                     b.Property<string>("CounterpartId1C")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
-                        .HasColumnName("counterpartId1C");
+                        .HasColumnName("counterpart_id1c");
 
                     b.Property<string>("CounterpartName1C")
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("character varying(255)")
-                        .HasColumnName("counterpartName1C");
+                        .HasColumnName("counterpart_name1c");
 
                     b.Property<DateOnly>("Date")
                         .HasColumnType("date")
@@ -879,27 +798,27 @@ namespace Verle.Migrations
 
                     b.Property<double>("GrossProfit")
                         .HasColumnType("double precision")
-                        .HasColumnName("grossProfit");
+                        .HasColumnName("gross_profit");
 
                     b.Property<double>("Margin")
                         .HasColumnType("double precision")
                         .HasColumnName("margin");
 
-                    b.Property<int>("NomenclaturaId")
-                        .HasColumnType("integer")
-                        .HasColumnName("nomenclaturaId");
+                    b.Property<long>("NomenclaturaId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("nomenclatura_id");
 
                     b.Property<string>("NomenclaturaId1C")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
-                        .HasColumnName("nomenclaturaId1C");
+                        .HasColumnName("nomenclatura_id1c");
 
                     b.Property<string>("NomenclaturaName1C")
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("character varying(255)")
-                        .HasColumnName("nomenclaturaName1C");
+                        .HasColumnName("nomenclatura_name1c");
 
                     b.Property<double>("Quantity")
                         .HasColumnType("double precision")
@@ -909,13 +828,17 @@ namespace Verle.Migrations
                         .HasColumnType("double precision")
                         .HasColumnName("revenue");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_sales");
 
-                    b.HasIndex("CounterpartId");
+                    b.HasIndex("CounterpartId")
+                        .HasDatabaseName("ix_sales_counterpart_id");
 
-                    b.HasIndex("Date");
+                    b.HasIndex("Date")
+                        .HasDatabaseName("ix_sales_date");
 
-                    b.HasIndex("NomenclaturaId");
+                    b.HasIndex("NomenclaturaId")
+                        .HasDatabaseName("ix_sales_nomenclatura_id");
 
                     b.HasIndex("CounterpartId1C", "Document", "NomenclaturaId1C")
                         .IsUnique()
@@ -926,12 +849,12 @@ namespace Verle.Migrations
 
             modelBuilder.Entity("Verle.Models.SalesChannel", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -939,19 +862,20 @@ namespace Verle.Migrations
                         .HasColumnType("character varying(255)")
                         .HasColumnName("name");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_sales_channels");
 
-                    b.ToTable("salesChannel", (string)null);
+                    b.ToTable("sales_channels", (string)null);
                 });
 
             modelBuilder.Entity("Verle.Models.Shift", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -959,51 +883,32 @@ namespace Verle.Migrations
                         .HasColumnType("character varying(50)")
                         .HasColumnName("name");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_shifts");
 
                     b.ToTable("shifts", (string)null);
 
                     b.HasData(
                         new
                         {
-                            Id = 1,
+                            Id = 1L,
                             Name = "день"
                         },
                         new
                         {
-                            Id = 2,
+                            Id = 2L,
                             Name = "ночь"
                         });
                 });
 
-            modelBuilder.Entity("Verle.Models.SkuClass", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
-                        .HasColumnName("id");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)")
-                        .HasColumnName("name");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("skuClass", (string)null);
-                });
-
             modelBuilder.Entity("Verle.Models.Unit", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer")
+                        .HasColumnType("bigint")
                         .HasColumnName("id");
 
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -1011,26 +916,20 @@ namespace Verle.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("name");
 
-                    b.HasKey("Id");
+                    b.HasKey("Id")
+                        .HasName("pk_units");
 
                     b.ToTable("units", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.BrandBrandGroupLink", b =>
+            modelBuilder.Entity("Verle.Models.Brand", b =>
                 {
                     b.HasOne("Verle.Models.BrandGroup", "BrandGroup")
-                        .WithMany("BrandLinks")
+                        .WithMany()
                         .HasForeignKey("BrandGroupId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("Verle.Models.Brand", "Brand")
-                        .WithOne("BrandGroupLink")
-                        .HasForeignKey("Verle.Models.BrandBrandGroupLink", "BrandId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Brand");
+                        .IsRequired()
+                        .HasConstraintName("fk_brands_brand_groups_brand_group_id");
 
                     b.Navigation("BrandGroup");
                 });
@@ -1041,13 +940,15 @@ namespace Verle.Migrations
                         .WithMany("CounterpartLinks")
                         .HasForeignKey("CounterpartGroupId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_counterpart_counterpart_group_links_counterpart_groups_coun");
 
                     b.HasOne("Verle.Models.Counterpart", "Counterpart")
                         .WithOne("CounterpartGroupLink")
                         .HasForeignKey("Verle.Models.CounterpartCounterpartGroupLink", "CounterpartId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_counterpart_counterpart_group_links_counterparts_counterpar");
 
                     b.Navigation("Counterpart");
 
@@ -1060,13 +961,15 @@ namespace Verle.Migrations
                         .WithOne("SalesChannelLink")
                         .HasForeignKey("Verle.Models.CounterpartGroupSalesChannelLink", "CounterpartGroupId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_counterpart_group_sales_channel_links_counterpart_groups_co");
 
                     b.HasOne("Verle.Models.SalesChannel", "SalesChannel")
                         .WithMany("CounterpartGroupLinks")
                         .HasForeignKey("SalesChannelId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_counterpart_group_sales_channel_links_sales_channels_sales_");
 
                     b.Navigation("CounterpartGroup");
 
@@ -1079,7 +982,8 @@ namespace Verle.Migrations
                         .WithMany()
                         .HasForeignKey("DepartmentId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_divisions_departments_department_id");
 
                     b.Navigation("Department");
                 });
@@ -1090,7 +994,8 @@ namespace Verle.Migrations
                         .WithMany()
                         .HasForeignKey("PositionId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_employees_positions_position_id");
 
                     b.Navigation("Position");
                 });
@@ -1101,85 +1006,41 @@ namespace Verle.Migrations
                         .WithMany()
                         .HasForeignKey("UnitId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_equipments_units_unit_id");
 
                     b.Navigation("Unit");
                 });
 
-            modelBuilder.Entity("Verle.Models.NomenclaturaBrandLink", b =>
+            modelBuilder.Entity("Verle.Models.Nomenclatura", b =>
                 {
                     b.HasOne("Verle.Models.Brand", "Brand")
-                        .WithMany("NomenclaturaLinks")
+                        .WithMany()
                         .HasForeignKey("BrandId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .HasConstraintName("fk_nomenclaturas_brands_brand_id");
 
-                    b.HasOne("Verle.Models.Nomenclatura", "Nomenclatura")
-                        .WithOne("BrandLink")
-                        .HasForeignKey("Verle.Models.NomenclaturaBrandLink", "NomenclaturaId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Brand");
-
-                    b.Navigation("Nomenclatura");
-                });
-
-            modelBuilder.Entity("Verle.Models.NomenclaturaClassLink", b =>
-                {
                     b.HasOne("Verle.Models.NomenclaturaClass", "NomenclaturaClass")
-                        .WithMany("NomenclaturaLinks")
+                        .WithMany()
                         .HasForeignKey("NomenclaturaClassId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_nomenclaturas_nomenclatura_classes_nomenclatura_class_id");
 
-                    b.HasOne("Verle.Models.Nomenclatura", "Nomenclatura")
-                        .WithOne("ClassLink")
-                        .HasForeignKey("Verle.Models.NomenclaturaClassLink", "NomenclaturaId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Nomenclatura");
+                    b.Navigation("Brand");
 
                     b.Navigation("NomenclaturaClass");
                 });
 
-            modelBuilder.Entity("Verle.Models.NomenclaturaProductTypeLink", b =>
+            modelBuilder.Entity("Verle.Models.NomenclaturaClass", b =>
                 {
-                    b.HasOne("Verle.Models.Nomenclatura", "Nomenclatura")
-                        .WithOne("ProductTypeLink")
-                        .HasForeignKey("Verle.Models.NomenclaturaProductTypeLink", "NomenclaturaId")
+                    b.HasOne("Verle.Models.NomenclaturaClass", "Parent")
+                        .WithMany("Children")
+                        .HasForeignKey("ParentId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasConstraintName("fk_nomenclatura_classes_nomenclatura_classes_parent_id");
 
-                    b.HasOne("Verle.Models.ProductType", "ProductType")
-                        .WithMany("NomenclaturaLinks")
-                        .HasForeignKey("ProductTypeId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Nomenclatura");
-
-                    b.Navigation("ProductType");
-                });
-
-            modelBuilder.Entity("Verle.Models.NomenclaturaSkuClassLink", b =>
-                {
-                    b.HasOne("Verle.Models.Nomenclatura", "Nomenclatura")
-                        .WithOne("SkuClassLink")
-                        .HasForeignKey("Verle.Models.NomenclaturaSkuClassLink", "NomenclaturaId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Verle.Models.SkuClass", "SkuClass")
-                        .WithMany("NomenclaturaLinks")
-                        .HasForeignKey("SkuClassId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("Nomenclatura");
-
-                    b.Navigation("SkuClass");
+                    b.Navigation("Parent");
                 });
 
             modelBuilder.Entity("Verle.Models.Position", b =>
@@ -1188,7 +1049,8 @@ namespace Verle.Migrations
                         .WithMany()
                         .HasForeignKey("DivisionId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_positions_divisions_division_id");
 
                     b.Navigation("Division");
                 });
@@ -1198,23 +1060,27 @@ namespace Verle.Migrations
                     b.HasOne("Verle.Models.Equipment", "Equipment")
                         .WithMany()
                         .HasForeignKey("EquipmentId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_production_orders_equipments_equipment_id");
 
                     b.HasOne("Verle.Models.Nomenclatura", "Nomenclatura")
                         .WithMany()
                         .HasForeignKey("NomenclaturaId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_production_orders_nomenclaturas_nomenclatura_id");
 
                     b.HasOne("Verle.Models.Shift", "Shift")
                         .WithMany()
                         .HasForeignKey("ShiftId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_production_orders_shifts_shift_id");
 
                     b.HasOne("Verle.Models.OrderStatus", "Status")
                         .WithMany()
                         .HasForeignKey("StatusId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_production_orders_order_statuses_status_id");
 
                     b.Navigation("Equipment");
 
@@ -1231,7 +1097,8 @@ namespace Verle.Migrations
                         .WithOne("Execution")
                         .HasForeignKey("Verle.Models.ProductionOrderExecution", "OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_production_order_executions_production_orders_order_id");
 
                     b.Navigation("Order");
                 });
@@ -1242,13 +1109,15 @@ namespace Verle.Migrations
                         .WithMany()
                         .HasForeignKey("ExecutionStatusId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_production_order_execution_events_execution_statuses_execut");
 
                     b.HasOne("Verle.Models.ProductionOrder", "Order")
                         .WithMany()
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_production_order_execution_events_production_orders_order_id");
 
                     b.Navigation("ExecutionStatus");
 
@@ -1261,13 +1130,15 @@ namespace Verle.Migrations
                         .WithMany()
                         .HasForeignKey("NomenclaturaIdInput")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_production_specifications_nomenclaturas_nomenclatura_id_inp");
 
                     b.HasOne("Verle.Models.Nomenclatura", "NomenclaturaOutput")
                         .WithMany()
                         .HasForeignKey("NomenclaturaIdOutput")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_production_specifications_nomenclaturas_nomenclatura_id_out");
 
                     b.Navigation("NomenclaturaInput");
 
@@ -1280,29 +1151,19 @@ namespace Verle.Migrations
                         .WithMany()
                         .HasForeignKey("CounterpartId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_sales_counterparts_counterpart_id");
 
                     b.HasOne("Verle.Models.Nomenclatura", "Nomenclatura")
                         .WithMany()
                         .HasForeignKey("NomenclaturaId")
                         .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .IsRequired()
+                        .HasConstraintName("fk_sales_nomenclaturas_nomenclatura_id");
 
                     b.Navigation("Counterpart");
 
                     b.Navigation("Nomenclatura");
-                });
-
-            modelBuilder.Entity("Verle.Models.Brand", b =>
-                {
-                    b.Navigation("BrandGroupLink");
-
-                    b.Navigation("NomenclaturaLinks");
-                });
-
-            modelBuilder.Entity("Verle.Models.BrandGroup", b =>
-                {
-                    b.Navigation("BrandLinks");
                 });
 
             modelBuilder.Entity("Verle.Models.Counterpart", b =>
@@ -1317,25 +1178,9 @@ namespace Verle.Migrations
                     b.Navigation("SalesChannelLink");
                 });
 
-            modelBuilder.Entity("Verle.Models.Nomenclatura", b =>
-                {
-                    b.Navigation("BrandLink");
-
-                    b.Navigation("ClassLink");
-
-                    b.Navigation("ProductTypeLink");
-
-                    b.Navigation("SkuClassLink");
-                });
-
             modelBuilder.Entity("Verle.Models.NomenclaturaClass", b =>
                 {
-                    b.Navigation("NomenclaturaLinks");
-                });
-
-            modelBuilder.Entity("Verle.Models.ProductType", b =>
-                {
-                    b.Navigation("NomenclaturaLinks");
+                    b.Navigation("Children");
                 });
 
             modelBuilder.Entity("Verle.Models.ProductionOrder", b =>
@@ -1346,11 +1191,6 @@ namespace Verle.Migrations
             modelBuilder.Entity("Verle.Models.SalesChannel", b =>
                 {
                     b.Navigation("CounterpartGroupLinks");
-                });
-
-            modelBuilder.Entity("Verle.Models.SkuClass", b =>
-                {
-                    b.Navigation("NomenclaturaLinks");
                 });
 #pragma warning restore 612, 618
         }

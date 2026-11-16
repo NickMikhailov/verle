@@ -15,7 +15,7 @@ var connectionString =
 
 // Подключение PostgreSQL.
 builder.Services.AddDbContext<VerleContext>(options =>
-    options.UseNpgsql(connectionString));
+    options.UseNpgsql(connectionString).UseSnakeCaseNamingConvention());
 
 //Пользовательские сервисы
 builder.Services.AddScoped<SalesImportService>();
@@ -32,6 +32,7 @@ if (app.Environment.IsDevelopment())
     var context = scope.ServiceProvider
         .GetRequiredService<VerleContext>();
 
+    //context.Database.EnsureDeleted();
     context.Database.Migrate();
 }
 else

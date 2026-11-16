@@ -7,22 +7,22 @@ namespace Verle.ViewModels
 {
     public class EmployeeFormViewModel
     {
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         [Required(ErrorMessage = "Выберите блок.")]
         [Range(1, int.MaxValue, ErrorMessage = "Выберите блок.")]
         [Display(Name = "Блок")]
-        public int? DepartmentId { get; set; }
+        public long? DepartmentId { get; set; }
 
         [Required(ErrorMessage = "Выберите отдел.")]
-        [Range(1, int.MaxValue, ErrorMessage = "Выберите отдел.")]
+        [Range(1, long.MaxValue, ErrorMessage = "Выберите отдел.")]
         [Display(Name = "Отдел")]
-        public int? DivisionId { get; set; }
+        public long? DivisionId { get; set; }
 
         [Required(ErrorMessage = "Выберите должность.")]
-        [Range(1, int.MaxValue, ErrorMessage = "Выберите должность.")]
+        [Range(1, long.MaxValue, ErrorMessage = "Выберите должность.")]
         [Display(Name = "Должность")]
-        public int? PositionId { get; set; }
+        public long? PositionId { get; set; }
 
         [Required(ErrorMessage = "Введите фамилию.")]
         [StringLength(100)]

@@ -1,14 +1,18 @@
-﻿namespace Verle.Models
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Verle.Models;
+
+public class ProductionOrderExecution
 {
-    public class ProductionOrderExecution
-    {
-        // Одновременно первичный ключ и ссылка на заказ.
-        public int OrderId { get; set; }
+    // Одновременно первичный ключ и ссылка на заказ.
+    [Key]
+    [DatabaseGenerated(DatabaseGeneratedOption.None)]
+    public long OrderId { get; set; }
 
-        public decimal Actual { get; set; }
+    public decimal Actual { get; set; }
 
-        public string? Comment { get; set; }
+    public string? Comment { get; set; }
 
-        public ProductionOrder Order { get; set; } = null!;
-    }
+    public ProductionOrder Order { get; set; } = null!;
 }

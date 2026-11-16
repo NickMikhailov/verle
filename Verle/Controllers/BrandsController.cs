@@ -21,8 +21,7 @@ namespace Verle.Controllers
         {
             var brands = await _context.Brands
                 .AsNoTracking()
-                .Include(x => x.BrandGroupLink)
-                    .ThenInclude(x => x!.BrandGroup)
+                .Include(x => x.BrandGroup)
                 .OrderBy(x => x.Name)
                 .ThenBy(x => x.Id)
                 .ToListAsync();
@@ -40,8 +39,7 @@ namespace Verle.Controllers
 
             var brand = await _context.Brands
                 .AsNoTracking()
-                .Include(x => x.BrandGroupLink)
-                    .ThenInclude(x => x!.BrandGroup)
+                .Include(x => x.BrandGroup)
                 .FirstOrDefaultAsync(x => x.Id == id.Value);
 
             if (brand is null)
@@ -85,8 +83,6 @@ namespace Verle.Controllers
                 Name = model.Name.Trim()
             };
 
-            ApplyBrandGroup(brand, model);
-
             _context.Brands.Add(brand);
 
             try
@@ -119,7 +115,7 @@ namespace Verle.Controllers
 
             var brand = await _context.Brands
                 .AsNoTracking()
-                .Include(x => x.BrandGroupLink)
+                .Include(x => x.BrandGroup)
                 .FirstOrDefaultAsync(x => x.Id == id.Value);
 
             if (brand is null)
@@ -131,8 +127,7 @@ namespace Verle.Controllers
             {
                 Id = brand.Id,
                 Name = brand.Name,
-                SelectedBrandGroupId =
-                    brand.BrandGroupLink?.BrandGroupId
+                SelectedBrandGroupId = brand.BrandGroupId,
             };
 
             await LoadBrandGroupOptionsAsync(model);
@@ -166,7 +161,7 @@ namespace Verle.Controllers
             // AsNoTracking здесь не используем.
             // Сущность должна отслеживаться EF Core.
             var brand = await _context.Brands
-                .Include(x => x.BrandGroupLink)
+                .Include(x => x.BrandGroup)
                 .FirstOrDefaultAsync(x => x.Id == id);
 
             if (brand is null)
@@ -175,8 +170,6 @@ namespace Verle.Controllers
             }
 
             brand.Name = model.Name.Trim();
-
-            ApplyBrandGroup(brand, model);
 
             try
             {
@@ -227,8 +220,7 @@ namespace Verle.Controllers
 
             var brand = await _context.Brands
                 .AsNoTracking()
-                .Include(x => x.BrandGroupLink)
-                    .ThenInclude(x => x!.BrandGroup)
+                .Include(x => x.BrandGroup)
                 .FirstOrDefaultAsync(x => x.Id == id.Value);
 
             if (brand is null)
@@ -268,8 +260,7 @@ namespace Verle.Controllers
 
                 var brandForView = await _context.Brands
                     .AsNoTracking()
-                    .Include(x => x.BrandGroupLink)
-                        .ThenInclude(x => x!.BrandGroup)
+                    .Include(x => x.BrandGroup)
                     .FirstOrDefaultAsync(x => x.Id == id);
 
                 if (brandForView is null)
@@ -334,35 +325,6 @@ namespace Verle.Controllers
                         nameof(model.Name),
                         "Введите название бренда.");
                 }
-            }
-        }
-
-        // Создаёт, изменяет или удаляет связь бренда с группой.
-        private void ApplyBrandGroup(
-            Brand brand,
-            BrandFormViewModel model)
-        {
-            if (model.SelectedBrandGroupId is int groupId)
-            {
-                if (brand.BrandGroupLink is null)
-                {
-                    brand.BrandGroupLink = new BrandBrandGroupLink
-                    {
-                        Brand = brand,
-                        BrandGroupId = groupId
-                    };
-                }
-                else
-                {
-                    brand.BrandGroupLink.BrandGroupId = groupId;
-                }
-            }
-            else if (brand.BrandGroupLink is not null)
-            {
-                _context.BrandBrandGroupLinks.Remove(
-                    brand.BrandGroupLink);
-
-                brand.BrandGroupLink = null;
             }
         }
     }

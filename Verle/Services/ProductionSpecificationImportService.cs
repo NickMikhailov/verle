@@ -444,7 +444,7 @@ public class ProductionSpecificationImportService
 
         public List<ImportRow> Rows { get; } = new();
 
-        public Dictionary<string, int> NomenclaturaIds { get; }
+        public Dictionary<string, long> NomenclaturaIds { get; }
             = new(StringComparer.Ordinal);
     }
 

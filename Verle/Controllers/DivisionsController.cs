@@ -189,7 +189,7 @@ namespace Verle.Controllers
         }
 
         // Заполнение выпадающего списка блоков.
-        private async Task LoadDepartmentsAsync(int? selectedId = null)
+        private async Task LoadDepartmentsAsync(long? selectedId = null)
         {
             var departments = await _context.Departments
                 .AsNoTracking()

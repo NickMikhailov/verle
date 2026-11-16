@@ -632,10 +632,10 @@ public class SalesImportService
 
         public List<SaleImportRow> Rows { get; set; } = new();
 
-        public Dictionary<string, int> CounterpartIds { get; set; } =
+        public Dictionary<string, long> CounterpartIds { get; set; } =
             new(StringComparer.Ordinal);
 
-        public Dictionary<string, int> NomenclaturaIds { get; set; } =
+        public Dictionary<string, long> NomenclaturaIds { get; set; } =
             new(StringComparer.Ordinal);
     }
 }

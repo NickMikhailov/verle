@@ -6,7 +6,7 @@ namespace Verle.ViewModels;
 
 public class BrandFormViewModel
 {
-    public int Id { get; set; }
+    public long Id { get; set; }
 
     [Required(ErrorMessage = "Введите название бренда.")]
     [StringLength(
@@ -16,7 +16,7 @@ public class BrandFormViewModel
     public string Name { get; set; } = string.Empty;
 
     [Display(Name = "Группа брендов")]
-    public int? SelectedBrandGroupId { get; set; }
+    public long? SelectedBrandGroupId { get; set; }
 
     [ValidateNever]
     public IEnumerable<SelectListItem> BrandGroupOptions { get; set; }

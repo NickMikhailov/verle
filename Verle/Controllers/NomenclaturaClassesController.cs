@@ -1,12 +1,15 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking.Internal;
+using NuGet.Packaging;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
 using Verle.Data;
 using Verle.Models;
+using Verle.ViewModels;
 
 namespace Verle.Controllers
 {
@@ -43,9 +46,43 @@ namespace Verle.Controllers
             return View(nomenclaturaClass);
         }
 
-        // GET: NomenclaturaClasses/Create
-        public IActionResult Create()
+        private async Task<SelectListItem[]> LoadOptionsAsync()
         {
+            var data = await _context.NomenclaturaClasses.AsNoTracking().Select(x => new
+            {
+                x.Id,
+                x.ParentId,
+                x.Name
+            }).ToListAsync();
+
+            SelectListItem[] getTree(long? parentID = null, int lvl = 0)
+            {
+                var result = new List<SelectListItem>();
+                var childs = data
+                    .Where(x => x.ParentId == parentID)
+                    .Select(x => new SelectListItem()
+                    {
+                        Value = x.Id.ToString(),
+                        Text = new string('-', lvl * 3) + x.Name,
+                    }).ToArray();
+
+                foreach (var child in childs)
+                {
+                    result.Add(child);
+                    result.AddRange(getTree(long.Parse(child.Value), lvl+1));
+                }
+
+                return result.ToArray();
+            }
+
+            return getTree();
+        }
+
+        // GET: NomenclaturaClasses/Create
+        public async Task<IActionResult> Create()
+        {
+            ViewBag.ParentOptions = await LoadOptionsAsync();
+
             return View();
         }
 
@@ -54,7 +91,7 @@ namespace Verle.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Name")] NomenclaturaClass nomenclaturaClass)
+        public async Task<IActionResult> Create([Bind("Id,ParentId,Name")] NomenclaturaClass nomenclaturaClass)
         {
             if (ModelState.IsValid)
             {
@@ -137,7 +174,7 @@ namespace Verle.Controllers
         // POST: NomenclaturaClasses/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        public async Task<IActionResult> DeleteConfirmed(long id)
         {
             var nomenclaturaClass = await _context.NomenclaturaClasses.FindAsync(id);
             if (nomenclaturaClass != null)
@@ -149,7 +186,7 @@ namespace Verle.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        private bool NomenclaturaClassExists(int id)
+        private bool NomenclaturaClassExists(long id)
         {
             return _context.NomenclaturaClasses.Any(e => e.Id == id);
         }

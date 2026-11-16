@@ -131,26 +131,6 @@ public class ProductionSpecificationsController : Controller
         model.Options.ClassOptions =
             new SelectList(classes, "Id", "Name");
 
-        var skuClasses = await _context.SkuClasses
-            .AsNoTracking()
-            .OrderBy(x => x.Name)
-            .ThenBy(x => x.Id)
-            .Select(x => new { x.Id, x.Name })
-            .ToListAsync(cancellationToken);
-
-        model.Options.SkuClassOptions =
-            new SelectList(skuClasses, "Id", "Name");
-
-        var productTypes = await _context.ProductTypes
-            .AsNoTracking()
-            .OrderBy(x => x.Name)
-            .ThenBy(x => x.Id)
-            .Select(x => new { x.Id, x.Name })
-            .ToListAsync(cancellationToken);
-
-        model.Options.ProductTypeOptions =
-            new SelectList(productTypes, "Id", "Name");
-
         var brands = await _context.Brands
             .AsNoTracking()
             .OrderBy(x => x.Name)

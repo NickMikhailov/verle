@@ -100,60 +100,6 @@
                 </div>
             </div>
 
-            @* Класс SKU *@
-            <div class="mb-3" data-classification-field="sku">
-                <label asp-for="SelectedSkuClassId"
-                       class="form-label">
-                    Класс SKU
-                </label>
-
-                <select asp-for="SelectedSkuClassId"
-                        asp-items="Model.SkuClassOptions"
-                        class="form-select">
-                    <option value="">Без классификации SKU</option>
-                </select>
-
-                <span asp-validation-for="SelectedSkuClassId"
-                      class="text-danger"></span>
-
-                <div class="mt-1">
-                    <a asp-controller="SkuClasses"
-                       asp-action="Create"
-                       target="_blank"
-                       rel="noopener">
-                        Добавить класс SKU
-                        (в новой вкладке)
-                    </a>
-                </div>
-            </div>
-
-            @* Тип продукта *@
-            <div class="mb-3" data-classification-field="product-type">
-                <label asp-for="SelectedProductTypeId"
-                       class="form-label">
-                    Тип продукта
-                </label>
-
-                <select asp-for="SelectedProductTypeId"
-                        asp-items="Model.ProductTypeOptions"
-                        class="form-select">
-                    <option value="">Без типа продукта</option>
-                </select>
-
-                <span asp-validation-for="SelectedProductTypeId"
-                      class="text-danger"></span>
-
-                <div class="mt-1">
-                    <a asp-controller="ProductTypes"
-                       asp-action="Create"
-                       target="_blank"
-                       rel="noopener">
-                        Добавить тип продукта
-                        (в новой вкладке)
-                    </a>
-                </div>
-            </div>
-
             @* Бренд *@
             <div class="mb-3" data-classification-field="brand">
                 <label asp-for="SelectedBrandId"

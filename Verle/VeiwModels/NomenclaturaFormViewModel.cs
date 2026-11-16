@@ -6,7 +6,7 @@ namespace Verle.ViewModels
 {
     public class NomenclaturaFormViewModel
     {
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         [Required(ErrorMessage = "Введите название")]
         [StringLength(
@@ -25,29 +25,16 @@ namespace Verle.ViewModels
         [Display(Name = "Класс номенклатуры")]
         [Range(
             1,
-            int.MaxValue,
+            long.MaxValue,
             ErrorMessage = "Выберите корректный класс")]
-        public int? SelectedClassId { get; set; }
+        public long? SelectedClassId { get; set; }
 
         [ValidateNever]
         public IEnumerable<SelectListItem> ClassOptions { get; set; }
             = new List<SelectListItem>();
-        [Display(Name = "Класс SKU")]
-        public int? SelectedSkuClassId { get; set; }
-
-        [Display(Name = "Тип продукта")]
-        public int? SelectedProductTypeId { get; set; }
-
+        
         [Display(Name = "Бренд")]
-        public int? SelectedBrandId { get; set; }
-
-        [ValidateNever]
-        public IEnumerable<SelectListItem> SkuClassOptions { get; set; }
-            = Array.Empty<SelectListItem>();
-
-        [ValidateNever]
-        public IEnumerable<SelectListItem> ProductTypeOptions { get; set; }
-            = Array.Empty<SelectListItem>();
+        public long? SelectedBrandId { get; set; }
 
         [ValidateNever]
         public IEnumerable<SelectListItem> BrandOptions { get; set; }

@@ -8,7 +8,7 @@ namespace Verle.ViewModels
 {
     public class ProductionOrderExecutionViewModel
     {
-        public int Id { get; set; }
+        public long Id { get; set; }
 
         // Данные заказа для отображения.
         public string Id1C { get; set; } = string.Empty;
@@ -30,7 +30,7 @@ namespace Verle.ViewModels
         // Данные журнала только для отображения.
         // Не принимаем их как источник состояния при сохранении факта.
         [ValidateNever]
-        public int? CurrentExecutionStatusId { get; set; }
+        public long? CurrentExecutionStatusId { get; set; }
 
         [ValidateNever]
         public long? LastExecutionEventId { get; set; }
