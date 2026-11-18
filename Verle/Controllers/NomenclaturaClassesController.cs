@@ -29,7 +29,7 @@ namespace Verle.Controllers
         }
 
         // GET: NomenclaturaClasses/Details/5
-        public async Task<IActionResult> Details(int? id)
+        public async Task<IActionResult> Details(long? id)
         {
             if (id == null)
             {
@@ -103,7 +103,7 @@ namespace Verle.Controllers
         }
 
         // GET: NomenclaturaClasses/Edit/5
-        public async Task<IActionResult> Edit(int? id)
+        public async Task<IActionResult> Edit(long? id)
         {
             if (id == null)
             {
@@ -123,7 +123,7 @@ namespace Verle.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Name")] NomenclaturaClass nomenclaturaClass)
+        public async Task<IActionResult> Edit(long id, [Bind("Id,Name")] NomenclaturaClass nomenclaturaClass)
         {
             if (id != nomenclaturaClass.Id)
             {
@@ -154,7 +154,7 @@ namespace Verle.Controllers
         }
 
         // GET: NomenclaturaClasses/Delete/5
-        public async Task<IActionResult> Delete(int? id)
+        public async Task<IActionResult> Delete(long? id)
         {
             if (id == null)
             {
