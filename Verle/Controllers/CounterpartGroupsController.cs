@@ -24,10 +24,8 @@ namespace Verle.Controllers
         // GET: CounterpartGroups
         public async Task<IActionResult> Index()
         {
-            var groups = await _context.CounterpartGroups
+            var groups = await _context.ClientGroups
                 .AsNoTracking()
-                .Include(x => x.SalesChannelLink)
-                    .ThenInclude(x => x.SalesChannel)
                 .OrderBy(x => x.Name)
                 .ToListAsync();
 
@@ -42,7 +40,7 @@ namespace Verle.Controllers
                 return NotFound();
             }
 
-            var counterpartGroup = await _context.CounterpartGroups
+            var counterpartGroup = await _context.ClientGroups
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (counterpartGroup == null)
             {
@@ -56,9 +54,7 @@ namespace Verle.Controllers
         [HttpGet]
         public async Task<IActionResult> Create()
         {
-            var model = new CounterpartGroupFormViewModel();
-
-            await LoadSalesChannelOptionsAsync(model);
+            var model = new ClientGroupFormViewModel();
 
             return View(model);
         }
@@ -68,27 +64,21 @@ namespace Verle.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(CounterpartGroupFormViewModel model)
+        public async Task<IActionResult> Create(ClientGroupFormViewModel model)
         {
-            await ValidateSalesChannelAsync(model);
-
             model.Name = model.Name?.Trim() ?? string.Empty;
 
             if (!ModelState.IsValid)
             {
-                await LoadSalesChannelOptionsAsync(model);
-
                 return View(model);
             }
 
-            var group = new CounterpartGroup
+            var group = new ClientGroup
             {
                 Name = model.Name
             };
 
-            ApplySalesChannel(group, model);
-
-            _context.CounterpartGroups.Add(group);
+            _context.ClientGroups.Add(group);
 
             await _context.SaveChangesAsync();
 
@@ -104,9 +94,8 @@ namespace Verle.Controllers
                 return NotFound();
             }
 
-            var group = await _context.CounterpartGroups
+            var group = await _context.ClientGroups
                 .AsNoTracking()
-                .Include(x => x.SalesChannelLink)
                 .FirstOrDefaultAsync(x => x.Id == id.Value);
 
             if (group is null)
@@ -114,15 +103,11 @@ namespace Verle.Controllers
                 return NotFound();
             }
 
-            var model = new CounterpartGroupFormViewModel
+            var model = new ClientGroupFormViewModel
             {
                 Id = group.Id,
                 Name = group.Name,
-                SelectedSalesChannelId =
-                    group.SalesChannelLink?.SalesChannelId
             };
-
-            await LoadSalesChannelOptionsAsync(model);
 
             return View(model);
         }
@@ -132,26 +117,21 @@ namespace Verle.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, CounterpartGroupFormViewModel model)
+        public async Task<IActionResult> Edit(int id, ClientGroupFormViewModel model)
         {
             if (id != model.Id)
             {
                 return NotFound();
             }
 
-            await ValidateSalesChannelAsync(model);
-
             model.Name = model.Name?.Trim() ?? string.Empty;
 
             if (!ModelState.IsValid)
             {
-                await LoadSalesChannelOptionsAsync(model);
-
                 return View(model);
             }
 
-            var group = await _context.CounterpartGroups
-                .Include(x => x.SalesChannelLink)
+            var group = await _context.ClientGroups
                 .FirstOrDefaultAsync(x => x.Id == id);
 
             if (group is null)
@@ -160,8 +140,6 @@ namespace Verle.Controllers
             }
 
             group.Name = model.Name;
-
-            ApplySalesChannel(group, model);
 
             await _context.SaveChangesAsync();
 
@@ -176,7 +154,7 @@ namespace Verle.Controllers
                 return NotFound();
             }
 
-            var counterpartGroup = await _context.CounterpartGroups
+            var counterpartGroup = await _context.ClientGroups
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (counterpartGroup == null)
             {
@@ -191,10 +169,10 @@ namespace Verle.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var counterpartGroup = await _context.CounterpartGroups.FindAsync(id);
+            var counterpartGroup = await _context.ClientGroups.FindAsync(id);
             if (counterpartGroup != null)
             {
-                _context.CounterpartGroups.Remove(counterpartGroup);
+                _context.ClientGroups.Remove(counterpartGroup);
             }
 
             await _context.SaveChangesAsync();
@@ -203,68 +181,7 @@ namespace Verle.Controllers
 
         private bool CounterpartGroupExists(int id)
         {
-            return _context.CounterpartGroups.Any(e => e.Id == id);
-        }
-
-        private async Task LoadSalesChannelOptionsAsync(CounterpartGroupFormViewModel model)
-        {
-            model.SalesChannelOptions = await _context.SalesChannels
-                .AsNoTracking()
-                .OrderBy(x => x.Name)
-                .Select(x => new SelectListItem
-                {
-                    Value = x.Id.ToString(),
-                    Text = x.Name
-                })
-                .ToListAsync();
-        }
-
-        private async Task ValidateSalesChannelAsync(CounterpartGroupFormViewModel model)
-        {
-            if (!model.SelectedSalesChannelId.HasValue)
-            {
-                return;
-            }
-
-            var exists = await _context.SalesChannels
-                .AnyAsync(x =>
-                    x.Id == model.SelectedSalesChannelId.Value);
-
-            if (!exists)
-            {
-                ModelState.AddModelError(
-                    nameof(model.SelectedSalesChannelId),
-                    "Выбранный канал продаж не существует.");
-            }
-        }
-
-        private void ApplySalesChannel( CounterpartGroup group,
-                                        CounterpartGroupFormViewModel model)
-        {
-            if (model.SelectedSalesChannelId.HasValue)
-            {
-                if (group.SalesChannelLink is null)
-                {
-                    group.SalesChannelLink =
-                        new CounterpartGroupSalesChannelLink
-                        {
-                            SalesChannelId =
-                                model.SelectedSalesChannelId.Value
-                        };
-                }
-                else
-                {
-                    group.SalesChannelLink.SalesChannelId =
-                        model.SelectedSalesChannelId.Value;
-                }
-            }
-            else if (group.SalesChannelLink is not null)
-            {
-                _context.CounterpartGroupSalesChannelLinks.Remove(
-                    group.SalesChannelLink);
-
-                group.SalesChannelLink = null;
-            }
+            return _context.ClientGroups.Any(e => e.Id == id);
         }
     }
 }

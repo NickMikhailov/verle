@@ -22,14 +22,6 @@
             <dt class="col-sm-4">Отчество</dt>
             <dd class="col-sm-8">@(Model.Patronymic ?? "—")</dd>
 
-            <dt class="col-sm-4">Блок</dt>
-            <dd class="col-sm-8">
-                @Model.Position.Division.Department.Name
-            </dd>
-
-            <dt class="col-sm-4">Отдел</dt>
-            <dd class="col-sm-8">@Model.Position.Division.Name</dd>
-
             <dt class="col-sm-4">Должность</dt>
             <dd class="col-sm-8">@Model.Position.Name</dd>
 

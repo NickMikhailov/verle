@@ -26,8 +26,7 @@ namespace Verle.Controllers
             var employees = await _context.Employees
                 .AsNoTracking()
                 .Include(x => x.Position)
-                    .ThenInclude(x => x.Division)
-                        .ThenInclude(x => x.Department)
+                .Include(x => x.Department)
                 .OrderBy(x => x.Surname)
                 .ThenBy(x => x.Name)
                 .ThenBy(x => x.Patronymic)
@@ -56,8 +55,6 @@ namespace Verle.Controllers
         {
             NormalizeNames(model);
 
-            await ValidateSelectionAsync(model);
-
             if (!ModelState.IsValid)
             {
                 await PopulateListsAsync(model);
@@ -69,8 +66,9 @@ namespace Verle.Controllers
                 Surname = model.Surname,
                 Name = model.Name,
                 Patronymic = model.Patronymic,
-                HireDate = model.HireDate!.Value,
-                PositionId = model.PositionId!.Value
+                HireDate = model.HireDate,
+                PositionId = model.PositionId,
+                DepartmentId = model.DepartmentId,
             };
 
             _context.Employees.Add(employee);
@@ -103,7 +101,7 @@ namespace Verle.Controllers
             var employee = await _context.Employees
                 .AsNoTracking()
                 .Include(x => x.Position)
-                    .ThenInclude(x => x.Division)
+                .Include(x => x.Department)
                 .FirstOrDefaultAsync(x => x.Id == id);
 
             if (employee == null)
@@ -112,8 +110,7 @@ namespace Verle.Controllers
             var model = new EmployeeFormViewModel
             {
                 Id = employee.Id,
-                DepartmentId = employee.Position.Division.DepartmentId,
-                DivisionId = employee.Position.DivisionId,
+                DepartmentId = employee.DepartmentId,
                 PositionId = employee.PositionId,
                 Surname = employee.Surname,
                 Name = employee.Name,
@@ -144,8 +141,6 @@ namespace Verle.Controllers
 
             NormalizeNames(model);
 
-            await ValidateSelectionAsync(model);
-
             if (!ModelState.IsValid)
             {
                 await PopulateListsAsync(model);
@@ -155,8 +150,9 @@ namespace Verle.Controllers
             employee.Surname = model.Surname;
             employee.Name = model.Name;
             employee.Patronymic = model.Patronymic;
-            employee.HireDate = model.HireDate!.Value;
-            employee.PositionId = model.PositionId!.Value;
+            employee.HireDate = model.HireDate;
+            employee.PositionId = model.PositionId;
+            employee.DepartmentId = model.DepartmentId;
 
             try
             {
@@ -201,8 +197,7 @@ namespace Verle.Controllers
             var employee = await _context.Employees
                 .AsNoTracking()
                 .Include(x => x.Position)
-                    .ThenInclude(x => x.Division)
-                        .ThenInclude(x => x.Department)
+                .Include(x => x.Department)
                 .FirstOrDefaultAsync(x => x.Id == id);
 
             if (employee == null)
@@ -218,8 +213,7 @@ namespace Verle.Controllers
         {
             var employee = await _context.Employees
                 .Include(x => x.Position)
-                    .ThenInclude(x => x.Division)
-                        .ThenInclude(x => x.Department)
+                .Include(x => x.Department)
                 .FirstOrDefaultAsync(x => x.Id == id);
 
             if (employee == null)
@@ -246,35 +240,15 @@ namespace Verle.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // Отделы только выбранного блока
-        [HttpGet]
-        public async Task<IActionResult> GetDivisions(int departmentId)
-        {
-            var divisions = await _context.Divisions
-                .AsNoTracking()
-                .Where(x => x.DepartmentId == departmentId)
-                .OrderBy(x => x.Name)
-                .Select(x => new
-                {
-                    id = x.Id,
-                    name = x.Name
-                })
-                .ToListAsync();
-
-            return Json(divisions);
-        }
-
         // Должности только выбранного отдела в выбранном блоке
         [HttpGet]
         public async Task<IActionResult> GetPositions(
             int departmentId,
             int divisionId)
         {
+            // TODO сделать связь отделы-должности много-ко-многим
             var positions = await _context.Positions
                 .AsNoTracking()
-                .Where(x =>
-                    x.DivisionId == divisionId &&
-                    x.Division.DepartmentId == departmentId)
                 .OrderBy(x => x.Name)
                 .Select(x => new
                 {
@@ -298,68 +272,6 @@ namespace Verle.Controllers
                     : model.Patronymic.Trim();
         }
 
-        // Серверная проверка всей цепочки
-        private async Task ValidateSelectionAsync(
-            EmployeeFormViewModel model)
-        {
-            if (!model.DepartmentId.HasValue ||
-                model.DepartmentId.Value <= 0)
-            {
-                return;
-            }
-
-            var departmentExists = await _context.Departments
-                .AnyAsync(x => x.Id == model.DepartmentId.Value);
-
-            if (!departmentExists)
-            {
-                ModelState.AddModelError(
-                    nameof(model.DepartmentId),
-                    "Выбранный блок не существует.");
-
-                return;
-            }
-
-            if (!model.DivisionId.HasValue ||
-                model.DivisionId.Value <= 0)
-            {
-                return;
-            }
-
-            var divisionExists = await _context.Divisions
-                .AnyAsync(x =>
-                    x.Id == model.DivisionId.Value &&
-                    x.DepartmentId == model.DepartmentId.Value);
-
-            if (!divisionExists)
-            {
-                ModelState.AddModelError(
-                    nameof(model.DivisionId),
-                    "Выбранный отдел не относится к указанному блоку.");
-
-                return;
-            }
-
-            if (!model.PositionId.HasValue ||
-                model.PositionId.Value <= 0)
-            {
-                return;
-            }
-
-            var positionExists = await _context.Positions
-                .AnyAsync(x =>
-                    x.Id == model.PositionId.Value &&
-                    x.DivisionId == model.DivisionId.Value &&
-                    x.Division.DepartmentId == model.DepartmentId.Value);
-
-            if (!positionExists)
-            {
-                ModelState.AddModelError(
-                    nameof(model.PositionId),
-                    "Выбранная должность не относится к указанному отделу.");
-            }
-        }
-
         // Заполнение списков для создания, редактирования
         // и повторного показа формы при ошибках
         private async Task PopulateListsAsync(
@@ -378,50 +290,16 @@ namespace Verle.Controllers
                     Text = x.Name
                 })
                 .ToList();
-
-            model.Divisions.Clear();
-            model.Positions.Clear();
-
-            if (model.DepartmentId.HasValue)
-            {
-                var divisions = await _context.Divisions
-                    .AsNoTracking()
-                    .Where(x =>
-                        x.DepartmentId == model.DepartmentId.Value)
-                    .OrderBy(x => x.Name)
-                    .Select(x => new { x.Id, x.Name })
-                    .ToListAsync();
-
-                model.Divisions = divisions
-                    .Select(x => new SelectListItem
-                    {
-                        Value = x.Id.ToString(),
-                        Text = x.Name
-                    })
-                    .ToList();
-            }
-
-            if (model.DepartmentId.HasValue &&
-                model.DivisionId.HasValue)
-            {
-                var positions = await _context.Positions
-                    .AsNoTracking()
-                    .Where(x =>
-                        x.DivisionId == model.DivisionId.Value &&
-                        x.Division.DepartmentId ==
-                            model.DepartmentId.Value)
-                    .OrderBy(x => x.Name)
-                    .Select(x => new { x.Id, x.Name })
-                    .ToListAsync();
-
-                model.Positions = positions
-                    .Select(x => new SelectListItem
-                    {
-                        Value = x.Id.ToString(),
-                        Text = x.Name
-                    })
-                    .ToList();
-            }
+            
+            model.Positions = await _context.Positions
+                .AsNoTracking()
+                .OrderBy(x => x.Name)
+                .Select(x => new SelectListItem
+                {
+                    Value = x.Id.ToString(),
+                    Text = x.Name
+                })
+                .ToListAsync();
         }
     }
 }

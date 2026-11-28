@@ -7,6 +7,7 @@ using Verle.Data;
 using Verle.Models;
 using Verle.Services;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Verle.ViewModels;
 
 namespace Verle.Controllers;
 
@@ -166,7 +167,7 @@ public class SalesController : Controller
         if (model.UnknownCounterparts.Count > 0)
         {
             model.CounterpartOptions.CounterpartGroupOptions =
-                await _context.CounterpartGroups
+                await _context.ClientGroups
                     .AsNoTracking()
                     .OrderBy(x => x.Name)
                     .ThenBy(x => x.Id)

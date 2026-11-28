@@ -9,20 +9,15 @@ namespace Verle.ViewModels
     {
         public long Id { get; set; }
 
-        [Required(ErrorMessage = "Выберите блок.")]
-        [Range(1, int.MaxValue, ErrorMessage = "Выберите блок.")]
-        [Display(Name = "Блок")]
-        public long? DepartmentId { get; set; }
-
         [Required(ErrorMessage = "Выберите отдел.")]
-        [Range(1, long.MaxValue, ErrorMessage = "Выберите отдел.")]
+        [Range(1, int.MaxValue, ErrorMessage = "Выберите отдел.")]
         [Display(Name = "Отдел")]
-        public long? DivisionId { get; set; }
+        public long DepartmentId { get; set; }
 
         [Required(ErrorMessage = "Выберите должность.")]
         [Range(1, long.MaxValue, ErrorMessage = "Выберите должность.")]
         [Display(Name = "Должность")]
-        public long? PositionId { get; set; }
+        public long PositionId { get; set; }
 
         [Required(ErrorMessage = "Введите фамилию.")]
         [StringLength(100)]
@@ -44,11 +39,9 @@ namespace Verle.ViewModels
             DataFormatString = "{0:yyyy-MM-dd}",
             ApplyFormatInEditMode = true)]
         [Display(Name = "Дата приёма на работу")]
-        public DateOnly? HireDate { get; set; }
+        public DateOnly HireDate { get; set; }
 
         public List<SelectListItem> Departments { get; set; } = new();
-
-        public List<SelectListItem> Divisions { get; set; } = new();
 
         public List<SelectListItem> Positions { get; set; } = new();
     }

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Verle.Data;
 using Verle.Models;
+using Verle.ViewModels;
 
 namespace Verle.Controllers
 {
@@ -20,11 +21,7 @@ namespace Verle.Controllers
         {
             var positions = await _context.Positions
                 .AsNoTracking()
-                .Include(x => x.Division)
-                    .ThenInclude(x => x.Department)
-                .OrderBy(x => x.Division.Department.Name)
-                .ThenBy(x => x.Division.Name)
-                .ThenBy(x => x.Name)
+                .OrderBy(x => x.Name)
                 .ToListAsync();
 
             return View(positions);
@@ -60,7 +57,6 @@ namespace Verle.Controllers
             var position = new Position
             {
                 Name = model.Name,
-                DivisionId = model.DivisionId!.Value
             };
 
             _context.Positions.Add(position);
@@ -92,7 +88,6 @@ namespace Verle.Controllers
         {
             var position = await _context.Positions
                 .AsNoTracking()
-                .Include(x => x.Division)
                 .FirstOrDefaultAsync(x => x.Id == id);
 
             if (position == null)
@@ -104,8 +99,6 @@ namespace Verle.Controllers
             {
                 Id = position.Id,
                 Name = position.Name,
-                DepartmentId = position.Division.DepartmentId,
-                DivisionId = position.DivisionId
             };
 
             await LoadOptionsAsync(model);
@@ -145,7 +138,6 @@ namespace Verle.Controllers
             }
 
             position.Name = model.Name;
-            position.DivisionId = model.DivisionId!.Value;
 
             try
             {
@@ -178,8 +170,6 @@ namespace Verle.Controllers
         {
             var position = await _context.Positions
                 .AsNoTracking()
-                .Include(x => x.Division)
-                    .ThenInclude(x => x.Department)
                 .FirstOrDefaultAsync(x => x.Id == id);
 
             if (position == null)
@@ -196,8 +186,6 @@ namespace Verle.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var position = await _context.Positions
-                .Include(x => x.Division)
-                    .ThenInclude(x => x.Department)
                 .FirstOrDefaultAsync(x => x.Id == id);
 
             if (position == null)
@@ -230,26 +218,6 @@ namespace Verle.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // GET: Positions/GetDivisions?departmentId=1
-        // Используется зависимым списком отделов.
-        [HttpGet]
-        public async Task<IActionResult> GetDivisions(int departmentId)
-        {
-            var divisions = await _context.Divisions
-                .AsNoTracking()
-                .Where(x => x.DepartmentId == departmentId)
-                .OrderBy(x => x.Name)
-                .ThenBy(x => x.Id)
-                .Select(x => new
-                {
-                    id = x.Id,
-                    name = x.Name
-                })
-                .ToListAsync();
-
-            return Json(divisions);
-        }
-
         private async Task LoadOptionsAsync(
             PositionFormViewModel model)
         {
@@ -265,22 +233,6 @@ namespace Verle.Controllers
                 .ToListAsync();
 
             model.DivisionOptions = new List<SelectListItem>();
-
-            if (model.DepartmentId.HasValue)
-            {
-                model.DivisionOptions = await _context.Divisions
-                    .AsNoTracking()
-                    .Where(x =>
-                        x.DepartmentId == model.DepartmentId.Value)
-                    .OrderBy(x => x.Name)
-                    .ThenBy(x => x.Id)
-                    .Select(x => new SelectListItem
-                    {
-                        Value = x.Id.ToString(),
-                        Text = x.Name
-                    })
-                    .ToListAsync();
-            }
         }
 
         private async Task ValidateFormAsync(
@@ -303,40 +255,6 @@ namespace Verle.Controllers
                     AddFieldError(
                         nameof(model.DepartmentId),
                         "Выбранный блок не найден.");
-                }
-            }
-
-            if (model.DivisionId is > 0 &&
-                model.DepartmentId is > 0)
-            {
-                var divisionMatches = await _context.Divisions
-                    .AnyAsync(x =>
-                        x.Id == model.DivisionId.Value &&
-                        x.DepartmentId == model.DepartmentId.Value);
-
-                if (!divisionMatches)
-                {
-                    AddFieldError(
-                        nameof(model.DivisionId),
-                        "Выбранный отдел не относится к указанному " +
-                        "блоку или был удалён.");
-                }
-
-                if (!string.IsNullOrWhiteSpace(model.Name))
-                {
-                    var nameExists = await _context.Positions
-                        .AnyAsync(x =>
-                            x.DivisionId == model.DivisionId.Value &&
-                            x.Name == model.Name &&
-                            x.Id != model.Id);
-
-                    if (nameExists)
-                    {
-                        AddFieldError(
-                            nameof(model.Name),
-                            "В этом отделе уже есть должность " +
-                            "с таким названием.");
-                    }
                 }
             }
         }

@@ -21,7 +21,7 @@ namespace Verle.Controllers
         {
             var brands = await _context.Brands
                 .AsNoTracking()
-                .Include(x => x.BrandGroup)
+                .Include(x => x.Group)
                 .OrderBy(x => x.Name)
                 .ThenBy(x => x.Id)
                 .ToListAsync();
@@ -39,7 +39,7 @@ namespace Verle.Controllers
 
             var brand = await _context.Brands
                 .AsNoTracking()
-                .Include(x => x.BrandGroup)
+                .Include(x => x.Group)
                 .FirstOrDefaultAsync(x => x.Id == id.Value);
 
             if (brand is null)
@@ -80,7 +80,8 @@ namespace Verle.Controllers
 
             var brand = new Brand
             {
-                Name = model.Name.Trim()
+                Name = model.Name.Trim(),
+                GroupId = model.SelectedBrandGroupId!.Value,
             };
 
             _context.Brands.Add(brand);
@@ -115,7 +116,7 @@ namespace Verle.Controllers
 
             var brand = await _context.Brands
                 .AsNoTracking()
-                .Include(x => x.BrandGroup)
+                .Include(x => x.Group)
                 .FirstOrDefaultAsync(x => x.Id == id.Value);
 
             if (brand is null)
@@ -127,7 +128,7 @@ namespace Verle.Controllers
             {
                 Id = brand.Id,
                 Name = brand.Name,
-                SelectedBrandGroupId = brand.BrandGroupId,
+                SelectedBrandGroupId = brand.GroupId,
             };
 
             await LoadBrandGroupOptionsAsync(model);
@@ -161,7 +162,7 @@ namespace Verle.Controllers
             // AsNoTracking здесь не используем.
             // Сущность должна отслеживаться EF Core.
             var brand = await _context.Brands
-                .Include(x => x.BrandGroup)
+                .Include(x => x.Group)
                 .FirstOrDefaultAsync(x => x.Id == id);
 
             if (brand is null)
@@ -220,7 +221,7 @@ namespace Verle.Controllers
 
             var brand = await _context.Brands
                 .AsNoTracking()
-                .Include(x => x.BrandGroup)
+                .Include(x => x.Group)
                 .FirstOrDefaultAsync(x => x.Id == id.Value);
 
             if (brand is null)
@@ -260,7 +261,7 @@ namespace Verle.Controllers
 
                 var brandForView = await _context.Brands
                     .AsNoTracking()
-                    .Include(x => x.BrandGroup)
+                    .Include(x => x.Group)
                     .FirstOrDefaultAsync(x => x.Id == id);
 
                 if (brandForView is null)

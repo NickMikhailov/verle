@@ -1,0 +1,68 @@
+import React from 'react'
+import { useState, type ReactNode } from "react";
+import Brands from "./features/brands/Brands";
+import { ConfigProvider, Menu, theme, type MenuProps } from 'antd';
+import { store } from './store/store'
+import { Provider } from 'react-redux'
+import NomenclaturaClasses from './features/nomenclaturaClasses/NomenclaturaClasses';
+
+type MenuItem = Required<MenuProps>['items'][number] & {
+  component?: ReactNode,
+  children?: MenuItem[]
+}
+
+const items: MenuItem[] = [
+  {
+    label: 'Номенклатура',
+    key: 'nomenclatura',
+    children: [
+      {
+        label: 'Классы номенклатуры',
+        key: 'nomenclatura_classes',
+        component: <NomenclaturaClasses />,
+      },
+      {
+        label: 'Бренды',
+        key: 'brands',
+        component: <Brands />,
+      },
+    ]
+  },
+];
+
+const App: React.FC = () => {
+  const [current, setCurrent] = useState('brands');
+  const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+  function findComponent(items: MenuItem[], key: string): ReactNode {
+    for (const item of items) {
+      if (item.key === key) return item.component;
+      if (item.children) {
+        const found = findComponent(item.children, key);
+        if (found) return found;
+      }
+    }
+    return null;
+  }
+
+  return (
+    <React.StrictMode>
+      <ConfigProvider
+        theme={{
+          algorithm: isDark ? theme.darkAlgorithm : theme.defaultAlgorithm,
+        }}
+      >
+        <Provider store={store}>
+          <Menu
+            style={{ paddingBottom: 10 }}
+            onClick={({ key }) => setCurrent(key)}
+            selectedKeys={[current]} mode="horizontal" items={items}
+          />
+          {findComponent(items, current)}
+        </Provider>
+      </ConfigProvider>
+    </React.StrictMode>
+  );
+};
+
+export default App;

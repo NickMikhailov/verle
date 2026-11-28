@@ -17,20 +17,6 @@
 </div>
 
 <div class="mb-3">
-    <label asp-for="DivisionId" class="form-label"></label>
-
-    <select asp-for="DivisionId"
-            asp-items="Model.Divisions"
-            class="form-select"
-            disabled="@(Model.Divisions.Count == 0)">
-        <option value="">— Выберите отдел —</option>
-    </select>
-
-    <span asp-validation-for="DivisionId"
-          class="text-danger"></span>
-</div>
-
-<div class="mb-3">
     <label asp-for="PositionId" class="form-label"></label>
 
     <select asp-for="PositionId"

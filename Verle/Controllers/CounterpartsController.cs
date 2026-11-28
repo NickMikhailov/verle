@@ -21,8 +21,6 @@ namespace Verle.Controllers
         {
             var counterparts = await _context.Counterparts
                 .AsNoTracking()
-                .Include(x => x.CounterpartGroupLink)
-                    .ThenInclude(x => x!.CounterpartGroup)
                 .OrderBy(x => x.Name)
                 .ThenBy(x => x.Id)
                 .ToListAsync();
@@ -40,8 +38,6 @@ namespace Verle.Controllers
 
             var counterpart = await _context.Counterparts
                 .AsNoTracking()
-                .Include(x => x.CounterpartGroupLink)
-                    .ThenInclude(x => x!.CounterpartGroup)
                 .FirstOrDefaultAsync(x => x.Id == id.Value);
 
             if (counterpart is null)
@@ -102,10 +98,8 @@ namespace Verle.Controllers
             {
                 Id1C = model.Id1C,
                 INN = model.INN,
-                Name = model.Name
+                Name = model.Name,
             };
-
-            ApplyCounterpartGroup(counterpart, model);
 
             _context.Counterparts.Add(counterpart);
 
@@ -139,7 +133,6 @@ namespace Verle.Controllers
 
             var counterpart = await _context.Counterparts
                 .AsNoTracking()
-                .Include(x => x.CounterpartGroupLink)
                 .FirstOrDefaultAsync(x => x.Id == id.Value);
 
             if (counterpart is null)
@@ -153,9 +146,6 @@ namespace Verle.Controllers
                 Id1C = counterpart.Id1C,
                 INN = counterpart.INN,
                 Name = counterpart.Name,
-                SelectedCounterpartGroupId =
-                    counterpart.CounterpartGroupLink?
-                        .CounterpartGroupId
             };
 
             await LoadCounterpartGroupOptionsAsync(model);
@@ -203,7 +193,6 @@ namespace Verle.Controllers
             // Здесь нельзя использовать AsNoTracking(),
             // так как объект будет изменяться и сохраняться.
             var counterpart = await _context.Counterparts
-                .Include(x => x.CounterpartGroupLink)
                 .FirstOrDefaultAsync(x => x.Id == id);
 
             if (counterpart is null)
@@ -214,8 +203,6 @@ namespace Verle.Controllers
             counterpart.Id1C = model.Id1C;
             counterpart.INN = model.INN;
             counterpart.Name = model.Name;
-
-            ApplyCounterpartGroup(counterpart, model);
 
             try
             {
@@ -266,8 +253,6 @@ namespace Verle.Controllers
 
             var counterpart = await _context.Counterparts
                 .AsNoTracking()
-                .Include(x => x.CounterpartGroupLink)
-                    .ThenInclude(x => x!.CounterpartGroup)
                 .FirstOrDefaultAsync(x => x.Id == id.Value);
 
             if (counterpart is null)
@@ -284,20 +269,11 @@ namespace Verle.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var counterpart = await _context.Counterparts
-                .Include(x => x.CounterpartGroupLink)
                 .FirstOrDefaultAsync(x => x.Id == id);
 
             if (counterpart is null)
             {
                 return RedirectToAction(nameof(Index));
-            }
-
-            // Явно удаляем связь с группой.
-            // Саму группу не удаляем.
-            if (counterpart.CounterpartGroupLink is not null)
-            {
-                _context.CounterpartCounterpartGroupLinks.Remove(
-                    counterpart.CounterpartGroupLink);
             }
 
             _context.Counterparts.Remove(counterpart);
@@ -315,8 +291,6 @@ namespace Verle.Controllers
 
                 var counterpartForView = await _context.Counterparts
                     .AsNoTracking()
-                    .Include(x => x.CounterpartGroupLink)
-                        .ThenInclude(x => x!.CounterpartGroup)
                     .FirstOrDefaultAsync(x => x.Id == id);
 
                 if (counterpartForView is null)
@@ -372,9 +346,6 @@ namespace Verle.Controllers
                 INN = null
             };
 
-            // Используем существующую логику связи с группой.
-            ApplyCounterpartGroup(counterpart, model);
-
             _context.Counterparts.Add(counterpart);
 
             try
@@ -427,7 +398,7 @@ namespace Verle.Controllers
             CounterpartFormViewModel model)
         {
             model.CounterpartGroupOptions =
-                await _context.CounterpartGroups
+                await _context.ClientGroups
                     .AsNoTracking()
                     .OrderBy(x => x.Name)
                     .ThenBy(x => x.Id)
@@ -447,7 +418,7 @@ namespace Verle.Controllers
                 return;
             }
 
-            var exists = await _context.CounterpartGroups
+            var exists = await _context.ClientGroups
                 .AnyAsync(x =>
                     x.Id == model.SelectedCounterpartGroupId.Value);
 
@@ -456,36 +427,6 @@ namespace Verle.Controllers
                 ModelState.AddModelError(
                     nameof(model.SelectedCounterpartGroupId),
                     "Выбранная группа контрагентов не существует.");
-            }
-        }
-
-        private void ApplyCounterpartGroup(
-            Counterpart counterpart,
-            CounterpartFormViewModel model)
-        {
-            if (model.SelectedCounterpartGroupId is long groupId)
-            {
-                if (counterpart.CounterpartGroupLink is null)
-                {
-                    counterpart.CounterpartGroupLink =
-                        new CounterpartCounterpartGroupLink
-                        {
-                            Counterpart = counterpart,
-                            CounterpartGroupId = groupId
-                        };
-                }
-                else
-                {
-                    counterpart.CounterpartGroupLink
-                        .CounterpartGroupId = groupId;
-                }
-            }
-            else if (counterpart.CounterpartGroupLink is not null)
-            {
-                _context.CounterpartCounterpartGroupLinks.Remove(
-                    counterpart.CounterpartGroupLink);
-
-                counterpart.CounterpartGroupLink = null;
             }
         }
 
