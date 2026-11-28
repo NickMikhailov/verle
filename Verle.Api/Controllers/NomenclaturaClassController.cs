@@ -70,7 +70,7 @@ public class NomenclaturaClassController : ControllerBase
         return Ok(nc);
     }
 
-    [HttpDelete]
+    [HttpDelete("{id}")]
     public async Task<ActionResult> Delete(long id)
     {
         var nomenclaturaClass = await Context.NomenclaturaClasses.SingleAsync(x => x.Id == id);

@@ -1,4 +1,4 @@
-import type { TreeDataNode } from "antd";
+import type { BasicDataNode, DataNode } from 'antd/es/tree';
 
 export interface NomenclaturaClass {
   id: number;
@@ -6,18 +6,24 @@ export interface NomenclaturaClass {
   name: string;
 }
 
-export function buildTree(data: NomenclaturaClass[]): TreeDataNode[] {
-  const map = new Map<number, TreeDataNode & { children?: TreeDataNode[] }>();
-  const root: TreeDataNode = {
-    key: 'all',
-    title: 'Все',
+export interface NomenclaturaNode extends DataNode, NomenclaturaClass {
+  children?: NomenclaturaNode[];
+};
+
+export function buildTree(data: NomenclaturaClass[]): NomenclaturaNode[] {
+  const map = new Map<number, NomenclaturaNode & { children?: NomenclaturaNode[] }>();
+  const root: NomenclaturaNode = {
+    id: 0,
+    key: 0,
+    name: 'Все',
     children: [],
   };
 
   for (const item of data) {
     map.set(item.id, {
-      title: item.name,
-      key: String(item.id),
+      name: item.name,
+      id: item.id,
+      key: item.id,
       children: [],
     });
   }

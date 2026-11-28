@@ -71,11 +71,19 @@ export function createVerleApi() {
         invalidatesTags: ['NomenclaturaClasses']
       }),
 
-      updateNomenclaturaClass: builder.mutation<NomenclaturaClass, NomenclaturaClass>({
+      updateNomenclaturaClass: builder.mutation <NomenclaturaClass, NomenclaturaClass>({
         query: ({ ...data }) => ({
           url: `NomenclaturaClass/${data.id}`,
           method: 'PATCH',
           body: data,
+        }),
+        //invalidatesTags: ['NomenclaturaClasses']
+      }),
+
+      deleteNomenclaturaClass: builder.mutation<void, number>({
+        query: (id) => ({
+          url: `NomenclaturaClass/${id}`,
+          method: 'DELETE',
         }),
         //invalidatesTags: ['NomenclaturaClasses']
       }),
@@ -96,6 +104,7 @@ export const {
   useGetNomenclaturaClassesQuery,
   useCreateNomenclaturaClassMutation,
   useUpdateNomenclaturaClassMutation,
+  useDeleteNomenclaturaClassMutation,
 } = api;
 
 export type TimelineApi = typeof api;

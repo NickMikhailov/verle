@@ -1,63 +1,51 @@
 import React, { useEffect, useRef, useState, type Key } from 'react';
-import { Tree, Spin, Dropdown, type InputRef, Input } from 'antd';
+import { Tree, Spin, Dropdown, type InputRef, Input, Modal } from 'antd';
 import type { DataNode } from 'antd/es/tree';
-import { useCreateNomenclaturaClassMutation, useGetNomenclaturaClassesQuery, useUpdateNomenclaturaClassMutation } from '../../store/api';
-import { buildTree } from '../../types/NomenclaturaClass';
+import { useCreateNomenclaturaClassMutation, useDeleteNomenclaturaClassMutation, useGetNomenclaturaClassesQuery, useUpdateNomenclaturaClassMutation } from '../../store/api';
+import { buildTree, type NomenclaturaNode } from '../../types/NomenclaturaClass';
+import modal from 'antd/es/modal';
 
-interface NomenclaturaClass {
-  id: number | string;
-  parentId: number | string | null;
-  // ... остальные поля
-  [key: string]: unknown;
-}
-
-interface TreeDataNode extends DataNode {
-  key: Key;
-  pos?: string;
-  children?: TreeDataNode[];
-}
-
-const removeNode = (nodes: TreeDataNode[], key: React.Key): TreeDataNode[] => {
+const removeNode = (nodes: NomenclaturaNode[], id: number): NomenclaturaNode[] => {
   return nodes
-    .filter((node) => node.key !== key)
+    .filter((node) => node.id !== id)
     .map((node) =>
       node.children
-        ? { ...node, children: removeNode(node.children, key) }
+        ? { ...node, children: removeNode(node.children, id) }
         : node
     );
 };
 
-const isDescendant = (parent: TreeDataNode, childKey: React.Key): boolean => {
+const isDescendant = (parent: NomenclaturaNode, childId: number): boolean => {
   if (!parent.children) return false;
   return parent.children.some(
-    (c) => c.key === childKey || isDescendant(c, childKey)
+    (c) => c.id === childId || isDescendant(c, childId)
   );
 };
 
-const updateNodeTitle = (
-  nodes: TreeDataNode[],
-  key: React.Key,
-  title: React.ReactNode
-): TreeDataNode[] => {
+const updateNodeName = (
+  nodes: NomenclaturaNode[],
+  id: number,
+  name: string
+): NomenclaturaNode[] => {
   return nodes.map((node) => {
-    if (node.key === key) {
-      return { ...node, title };
+    if (node.id === id) {
+      return { ...node, name: name };
     }
     if (node.children) {
-      return { ...node, children: updateNodeTitle(node.children, key, title) };
+      return { ...node, children: updateNodeName(node.children, id, name) };
     }
     return node;
   });
 };
 
 const findNode = (
-  nodes: TreeDataNode[],
-  key: React.Key
-): TreeDataNode | undefined => {
+  nodes: NomenclaturaNode[],
+  id: number
+): NomenclaturaNode | undefined => {
   for (const node of nodes) {
-    if (node.key === key) return node;
+    if (node.id === id) return node;
     if (node.children) {
-      const found = findNode(node.children, key);
+      const found = findNode(node.children, id);
       if (found) return found;
     }
   }
@@ -65,12 +53,12 @@ const findNode = (
 };
 
 const insertNodeAsChild = (
-  nodes: TreeDataNode[],
-  parentKey: React.Key,
-  child: TreeDataNode
-): TreeDataNode[] => {
+  nodes: NomenclaturaNode[],
+  parentId: number,
+  child: NomenclaturaNode
+): NomenclaturaNode[] => {
   return nodes.map((node) => {
-    if (node.key === parentKey) {
+    if (node.id === parentId) {
       return {
         ...node,
         children: [...(node.children ?? []), child],
@@ -78,21 +66,21 @@ const insertNodeAsChild = (
       };
     }
     if (node.children) {
-      return { ...node, children: insertNodeAsChild(node.children, parentKey, child) };
+      return { ...node, children: insertNodeAsChild(node.children, parentId, child) };
     }
     return node;
   });
 };
 
 const findParent = (
-  nodes: TreeDataNode[],
-  childKey: React.Key,
-  parent: TreeDataNode | null = null
-): { found: boolean; parent: TreeDataNode | null } => {
+  nodes: NomenclaturaNode[],
+  childId: number,
+  parent: NomenclaturaNode | null = null
+): { found: boolean; parent: NomenclaturaNode | null } => {
   for (const node of nodes) {
-    if (node.key === childKey) return { found: true, parent };
+    if (node.id === childId) return { found: true, parent };
     if (node.children) {
-      const res = findParent(node.children, childKey, node);
+      const res = findParent(node.children, childId, node);
       if (res.found) return res;
     }
   }
@@ -104,7 +92,7 @@ const NomenclaturaClasses: React.FC = () => {
   const [createNomenclaturaClass] = useCreateNomenclaturaClassMutation();
   const [updateNomenclaturaClass] = useUpdateNomenclaturaClassMutation();
 
-  const [treeData, setTreeData] = useState<TreeDataNode[]>(data ? buildTree(data) : []);
+  const [treeData, setTreeData] = useState<NomenclaturaNode[]>(data ? buildTree(data) : []);
 
   useEffect(() => {
     if (data) {
@@ -112,13 +100,13 @@ const NomenclaturaClasses: React.FC = () => {
     }
   }, [data]);
 
-  const [editingId, setEditingId] = useState(0);
+  const [editingId, setEditingId] = useState<number | undefined>(undefined);
   const inputRef = useRef<InputRef>(null);
 
   const defaultExpandedKeys = data?.filter((x) => x.parentId === null).map((x) => x.id.toString()) ?? [];
 
-  const dragKeyRef = useRef<React.Key | null>(null);
-  const [hoverKey, setHoverKey] = useState<React.Key | null>(null);
+  const dragKeyRef = useRef<number | null>(null);
+  const [hoverKey, setHoverKey] = useState<number | null>(null);
 
   const isInCenterArea = (e: React.DragEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -127,7 +115,7 @@ const NomenclaturaClasses: React.FC = () => {
     return y > threshold && y < rect.height - threshold;
   };
 
-  const handleDragStart = (key: React.Key) => (e: React.DragEvent<HTMLElement>) => {
+  const handleDragStart = (key: number) => (e: React.DragEvent<HTMLElement>) => {
     dragKeyRef.current = key;
     e.dataTransfer.effectAllowed = 'move';
     e.currentTarget.classList.add('dragging-node');
@@ -139,7 +127,7 @@ const NomenclaturaClasses: React.FC = () => {
     setHoverKey(null);
   };
 
-  const handleDragOver = (key: React.Key) => (e: React.DragEvent<HTMLElement>) => {
+  const handleDragOver = (key: number) => (e: React.DragEvent<HTMLElement>) => {
     if (dragKeyRef.current === key) return;
 
     if (isInCenterArea(e)) {
@@ -151,19 +139,20 @@ const NomenclaturaClasses: React.FC = () => {
     }
   };
 
-  const handleDragLeave = (key: React.Key) => (e: React.DragEvent<HTMLElement>) => {
+  const handleDragLeave = (key: number) => (e: React.DragEvent<HTMLElement>) => {
     if (!e.currentTarget.contains(e.relatedTarget as Node)) {
       setHoverKey(prev => (prev === key ? null : prev));
     }
   };
 
-  const handleDrop = (targetKey: React.Key) => (e: React.DragEvent<HTMLElement>) => {
+  const handleDrop = (targetId: number) => (e: React.DragEvent<HTMLElement>) => {
+
     const normalizeNode = (
-      nodes: TreeDataNode[],
-      key: React.Key
-    ): TreeDataNode[] => {
+      nodes: NomenclaturaNode[],
+      id: number
+    ): NomenclaturaNode[] => {
       return nodes.map((node) => {
-        if (node.key === key) {
+        if (node.id === id) {
           if (!node.children || node.children.length === 0) {
             const { children: _removed, ...rest } = node;
             return { ...rest, isLeaf: true };
@@ -171,66 +160,81 @@ const NomenclaturaClasses: React.FC = () => {
           return { ...node, isLeaf: false };
         }
         if (node.children) {
-          return { ...node, children: normalizeNode(node.children, key) };
+          return { ...node, children: normalizeNode(node.children, id) };
         }
         return node;
       });
     };
+
     e.preventDefault();
-    const sourceKey = dragKeyRef.current;
-    if (sourceKey == null || sourceKey === targetKey) return;
+    const sourceId = dragKeyRef.current;
+    if (sourceId == null || sourceId === targetId) return;
 
     setTreeData((prev) => {
-      const sourceNode = findNode(prev, sourceKey);
+      const sourceNode = findNode(prev, sourceId);
       if (!sourceNode) return prev;
-      if (isDescendant(sourceNode, targetKey)) return prev; // защита от цикла
+      if (isDescendant(sourceNode, targetId)) return prev; // защита от цикла
 
-      const { found, parent } = findParent(prev, sourceKey);
+      const { found, parent } = findParent(prev, sourceId);
       if (!found) return prev;
 
-      const withoutSource = removeNode(prev, sourceKey);
-      const inserted = insertNodeAsChild(withoutSource, targetKey, { ...sourceNode });
+      updateNomenclaturaClass({ ...sourceNode, parentId: targetId })
+      const withoutSource = removeNode(prev, sourceId);
+      const inserted = insertNodeAsChild(withoutSource, targetId, { ...sourceNode });
 
-      return parent ? normalizeNode(inserted, parent.key) : inserted;
+      return parent ? normalizeNode(inserted, parent.id) : inserted;
     });
 
     dragKeyRef.current = null;
     setHoverKey(null);
   };
 
-  const titleRender = (nodeData: DataNode) => {
-    const key = nodeData.key;
-    const isHovered = hoverKey === key;
+  const [ deleteNomehclaturaClass ] = useDeleteNomenclaturaClassMutation();
+
+  const showConfirmDelete = (id: number) => {
+    modal.confirm({
+      title: 'Подтвердите удаление',
+      content: 'Класс номенклатуры будет удален, продолжить?',
+      onOk: () => deleteNomehclaturaClass(id).then(() => {
+        setTreeData(removeNode(treeData, id));
+      }),
+    });
+  };
+
+  const titleRender = (nodeData: NomenclaturaNode) => {
+    const id = nodeData.id;
+    const isHovered = hoverKey === id;
     return (
       <Dropdown
         menu={{
           items: [
             {
               key: 'add', label: 'Добавить', onClick: async () => {
-                const result = await createNomenclaturaClass({ name: 'Новая группа', parentId: Number(nodeData.key) });
+                const result = await createNomenclaturaClass({ name: 'Новая группа', parentId: nodeData.id });
                 if (result.data) {
-                  setTreeData(prev => insertNodeAsChild(prev, nodeData.key, {
-                    key: Number(result.data.id),
-                    title: result.data.name,
+                  setTreeData(prev => insertNodeAsChild(prev, nodeData.id, {
+                    id: result.data.id,
+                    key: result.data.id,
+                    name: result.data.name,
                   }));
                 }
               }
             },
             {
-              key: 'edit', label: 'Изменить название', onClick: () => setEditingId(nodeData.key as number),
+              key: 'edit', label: 'Переименовать', onClick: () => setEditingId(nodeData.id),
             },
-            { key: 'delete', label: 'Удалить' },
+            { key: 'delete', label: 'Удалить', onClick: () => showConfirmDelete(nodeData.id) },
           ],
         }}
         trigger={['contextMenu']}
       >
         <div
           draggable
-          onDragStart={handleDragStart(key)}
+          onDragStart={handleDragStart(id)}
           onDragEnd={handleDragEnd}
-          onDragOver={handleDragOver(key)}
-          onDragLeave={handleDragLeave(key)}
-          onDrop={handleDrop(key)}
+          onDragOver={handleDragOver(id)}
+          onDragLeave={handleDragLeave(id)}
+          onDrop={handleDrop(id)}
           style={{
             display: 'inline-block',
             width: '100%',
@@ -240,24 +244,24 @@ const NomenclaturaClasses: React.FC = () => {
             outline: isHovered ? '1px solid #1890ff' : undefined,
           }}
         >
-          {editingId !== nodeData.key
-            ? nodeData.title as React.ReactNode
+          {editingId !== nodeData.id
+            ? nodeData.name as React.ReactNode
             : (
               <Input
                 onKeyDown={e => e.stopPropagation()}
                 onMouseMove={e => e.stopPropagation()}
                 ref={inputRef}
-                defaultValue={nodeData.title?.toString() ?? ''}
+                defaultValue={nodeData.name}
                 onPressEnter={() => {
-                  const newName = inputRef.current?.input?.value ?? nodeData.title?.toString() ?? '';
+                  const newName = inputRef.current?.input?.value ?? nodeData.name;
                   updateNomenclaturaClass({ id: editingId, name: newName })
                     .then((updated) => {
                       if (updated.data) {
                         setTreeData((prev) =>
-                          updateNodeTitle(prev, editingId, updated.data.name)
+                          updateNodeName(prev, editingId, updated.data.name)
                         );
                       }
-                      setEditingId(0);
+                      setEditingId(undefined);
                     });
                 }}
               />
