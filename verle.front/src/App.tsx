@@ -1,10 +1,11 @@
 import React from 'react'
 import { useState, type ReactNode } from "react";
-import Brands from "./features/brands/Brands";
 import { ConfigProvider, Menu, theme, type MenuProps } from 'antd';
 import { store } from './store/store'
 import { Provider } from 'react-redux'
-import NomenclaturaClasses from './features/nomenclaturaClasses/NomenclaturaClasses';
+import Nomenclatura from './features/nomenclatura/Nomenclatura';
+import NomenclaturaClasses from './features/nomenclatura/NomenclaturaClasses';
+import Brands from './features/nomenclatura/brands/Brands';
 
 type MenuItem = Required<MenuProps>['items'][number] & {
   component?: ReactNode,
@@ -14,7 +15,7 @@ type MenuItem = Required<MenuProps>['items'][number] & {
 const items: MenuItem[] = [
   {
     label: 'Номенклатура',
-    key: 'nomenclatura',
+    key: 'nc',
     children: [
       {
         label: 'Классы номенклатуры',
@@ -25,6 +26,11 @@ const items: MenuItem[] = [
         label: 'Бренды',
         key: 'brands',
         component: <Brands />,
+      },
+      {
+        label: 'Номенклатура',
+        key: 'nomenclatura',
+        component: <Nomenclatura />,
       },
     ]
   },

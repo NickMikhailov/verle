@@ -1,8 +1,8 @@
-import React, { useEffect, useRef, useState, type Key } from 'react';
-import { Tree, Spin, Dropdown, type InputRef, Input, Modal } from 'antd';
+import React, { useEffect, useRef, useState } from 'react';
+import { Tree, Spin, Dropdown, type InputRef, Input } from 'antd';
 import type { DataNode } from 'antd/es/tree';
 import { useCreateNomenclaturaClassMutation, useDeleteNomenclaturaClassMutation, useGetNomenclaturaClassesQuery, useUpdateNomenclaturaClassMutation } from '../../store/api';
-import { buildTree, type NomenclaturaNode } from '../../types/NomenclaturaClass';
+import { buildNomenclaturaClassesTree, type NomenclaturaNode } from '../../types/NomenclaturaClass';
 import modal from 'antd/es/modal';
 
 const removeNode = (nodes: NomenclaturaNode[], id: number): NomenclaturaNode[] => {
@@ -92,11 +92,11 @@ const NomenclaturaClasses: React.FC = () => {
   const [createNomenclaturaClass] = useCreateNomenclaturaClassMutation();
   const [updateNomenclaturaClass] = useUpdateNomenclaturaClassMutation();
 
-  const [treeData, setTreeData] = useState<NomenclaturaNode[]>(data ? buildTree(data) : []);
+  const [treeData, setTreeData] = useState<NomenclaturaNode[]>(data ? buildNomenclaturaClassesTree(data) : []);
 
   useEffect(() => {
     if (data) {
-      setTreeData(buildTree(data));
+      setTreeData(buildNomenclaturaClassesTree(data));
     }
   }, [data]);
 

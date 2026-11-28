@@ -1,7 +1,7 @@
 import { Form, Input, Modal, Select, Spin, type FormProps, } from "antd";
-import { useCreateBrandMutation, useGetBrandGroupsQuery, useGetBrandQuery, useUpdateBrandMutation } from "../../store/api";
-import type { Brand } from "../../types/Brand";
 import { useForm } from "antd/es/form/Form";
+import { useGetBrandQuery, useGetBrandGroupsQuery, useUpdateBrandMutation, useCreateBrandMutation } from "../../../store/api";
+import type { Brand } from "../../../types/Brand";
 
 function BrandEdit({ id, onOk, onCancel }: { id: number, onOk: () => void, onCancel: () => void }) {
   const { data, isLoading } = useGetBrandQuery(id, {skip: id <= 0});

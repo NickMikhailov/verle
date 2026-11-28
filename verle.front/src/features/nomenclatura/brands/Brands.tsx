@@ -1,9 +1,9 @@
-import { Button, Flex, Modal, Space, Spin, Table } from "antd";
-import { useDeleteBrandMutation, useGetBrandGroupsQuery, useGetBrandsQuery } from "../../store/api";
+import { Button, Flex, Space, Spin, Table } from "antd";
 import { useState } from "react";
 import { DeleteOutlined, EditOutlined, PlusOutlined,  } from '@ant-design/icons';
 import BrandEdit from "./BrandEdit";
 import modal from "antd/es/modal";
+import { useGetBrandsQuery, useGetBrandGroupsQuery, useDeleteBrandMutation } from "../../../store/api";
 
 function Brands() {
   const { data, isLoading } = useGetBrandsQuery();
@@ -33,7 +33,7 @@ function Brands() {
         <Button onClick={() => setEditingBrandId(-1)} icon={<PlusOutlined />} />
       </Space>
       <Table
-        rowKey='Id'
+        rowKey='id'
         dataSource={data.map(x => ({ ...x, groupName: brandGroups?.find(y => y.id === x.groupId)?.name }))}
         pagination={false}
         columns={[

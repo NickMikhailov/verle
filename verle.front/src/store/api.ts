@@ -3,13 +3,15 @@ import { baseQuery } from './baseQuery';
 import type { Brand } from '../types/Brand';
 import type { NomenclaturaClass } from '../types/NomenclaturaClass';
 import type { DictionaryRecord } from '../types/shared.types';
+import type { Nomenclatura } from '../types/Nomenclatura';
+import Brands from '../features/nomenclatura/brands/Brands';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function createVerleApi() {
   return createApi({
     reducerPath: 'api',
     baseQuery,
-    tagTypes: ['Brands', 'NomenclaturaClasses', 'BrandGroups'],
+    tagTypes: ['Brands', 'NomenclaturaClasses', 'BrandGroups', 'Nomenclatura'],
     endpoints: (builder) => ({
       getBrandGroups: builder.query<DictionaryRecord[], void>({
         query: () => `brandGroups`,
@@ -87,6 +89,42 @@ export function createVerleApi() {
         }),
         //invalidatesTags: ['NomenclaturaClasses']
       }),
+
+      getNomenclaturas: builder.query<Nomenclatura[], void>({
+        query: () => `Nomenclatura`,
+        providesTags: ['Nomenclatura'],
+      }),
+
+      getNomenclatura: builder.query<Nomenclatura, number>({
+        query: (id) => `Nomenclatura/${id}`,
+        providesTags: ['Nomenclatura'],
+      }),
+
+      createNomenclatura: builder.mutation<Nomenclatura, Omit<Nomenclatura, 'id'>>({
+        query: ({ ...data }) => ({
+          url: 'Nomenclatura',
+          method: 'POST',
+          body: data,
+        }),
+        invalidatesTags: ['Nomenclatura']
+      }),
+
+      updateNomenclatura: builder.mutation<Nomenclatura, Nomenclatura>({
+        query: ({ ...data }) => ({
+          url: `Nomenclatura/${data.id}`,
+          method: 'PATCH',
+          body: data,
+        }),
+        invalidatesTags: ['Nomenclatura']
+      }),
+
+      deleteNomenclatura: builder.mutation<void, number>({
+        query: (id) => ({
+          url: `Nomenclatura/${id}`,
+          method: 'DELETE',
+        }),
+        invalidatesTags: ['Nomenclatura']
+      }),
     }),
   });
 }
@@ -105,6 +143,11 @@ export const {
   useCreateNomenclaturaClassMutation,
   useUpdateNomenclaturaClassMutation,
   useDeleteNomenclaturaClassMutation,
+  useGetNomenclaturaQuery,
+  useGetNomenclaturasQuery,
+  useUpdateNomenclaturaMutation,
+  useDeleteNomenclaturaMutation,
+  useCreateNomenclaturaMutation,
 } = api;
 
 export type TimelineApi = typeof api;

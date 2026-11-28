@@ -1,4 +1,4 @@
-import type { BasicDataNode, DataNode } from 'antd/es/tree';
+import type { DataNode } from 'antd/es/tree';
 
 export interface NomenclaturaClass {
   id: number;
@@ -10,7 +10,7 @@ export interface NomenclaturaNode extends DataNode, NomenclaturaClass {
   children?: NomenclaturaNode[];
 };
 
-export function buildTree(data: NomenclaturaClass[]): NomenclaturaNode[] {
+export function buildNomenclaturaClassesTree(data: NomenclaturaClass[]): NomenclaturaNode[] {
   const map = new Map<number, NomenclaturaNode & { children?: NomenclaturaNode[] }>();
   const root: NomenclaturaNode = {
     id: 0,
