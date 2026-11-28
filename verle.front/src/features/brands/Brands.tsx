@@ -9,7 +9,6 @@ function Brands() {
   const { data, isLoading } = useGetBrandsQuery();
   const { data: brandGroups, isLoading: brandGroupsIsLoading } = useGetBrandGroupsQuery();
 
-  const [showConfirmDeleteId, setShowConfirmDeleteId] = useState(0);
   const [deleteBrand] = useDeleteBrandMutation();
   const showDeleteBrandConfirm = (id: number) => {
     modal.confirm({
