@@ -25,7 +25,7 @@ namespace Verle.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Verle.Models.Brand", b =>
+            modelBuilder.Entity("Verle.Data.Models.Brand", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -53,7 +53,7 @@ namespace Verle.Data.Migrations
                     b.ToTable("brands", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.BrandGroup", b =>
+            modelBuilder.Entity("Verle.Data.Models.BrandGroup", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -74,7 +74,7 @@ namespace Verle.Data.Migrations
                     b.ToTable("brand_groups", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.Client", b =>
+            modelBuilder.Entity("Verle.Data.Models.Client", b =>
                 {
                     b.Property<long>("Id")
                         .HasColumnType("bigint")
@@ -100,7 +100,7 @@ namespace Verle.Data.Migrations
                     b.ToTable("clients", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.ClientGroup", b =>
+            modelBuilder.Entity("Verle.Data.Models.ClientGroup", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -121,7 +121,7 @@ namespace Verle.Data.Migrations
                     b.ToTable("client_groups", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.Counterpart", b =>
+            modelBuilder.Entity("Verle.Data.Models.Counterpart", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -157,7 +157,7 @@ namespace Verle.Data.Migrations
                     b.ToTable("counterparts", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.Department", b =>
+            modelBuilder.Entity("Verle.Data.Models.Department", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -182,7 +182,7 @@ namespace Verle.Data.Migrations
                     b.ToTable("departments", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.Employee", b =>
+            modelBuilder.Entity("Verle.Data.Models.Employee", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -232,7 +232,7 @@ namespace Verle.Data.Migrations
                     b.ToTable("employees", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.Equipment", b =>
+            modelBuilder.Entity("Verle.Data.Models.Equipment", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -267,7 +267,7 @@ namespace Verle.Data.Migrations
                     b.ToTable("equipments", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.ExecutionStatus", b =>
+            modelBuilder.Entity("Verle.Data.Models.ExecutionStatus", b =>
                 {
                     b.Property<long>("Id")
                         .HasColumnType("bigint")
@@ -315,7 +315,7 @@ namespace Verle.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Verle.Models.Legal", b =>
+            modelBuilder.Entity("Verle.Data.Models.Legal", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -340,7 +340,7 @@ namespace Verle.Data.Migrations
                     b.ToTable("legals", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.Nomenclatura", b =>
+            modelBuilder.Entity("Verle.Data.Models.Nomenclatura", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -385,7 +385,7 @@ namespace Verle.Data.Migrations
                     b.ToTable("nomenclaturas", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.NomenclaturaClass", b =>
+            modelBuilder.Entity("Verle.Data.Models.NomenclaturaClass", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -413,7 +413,7 @@ namespace Verle.Data.Migrations
                     b.ToTable("nomenclatura_classes", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.OfficeLocation", b =>
+            modelBuilder.Entity("Verle.Data.Models.OfficeLocation", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -440,7 +440,7 @@ namespace Verle.Data.Migrations
                     b.ToTable("office_locations", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.OrderStatus", b =>
+            modelBuilder.Entity("Verle.Data.Models.OrderStatus", b =>
                 {
                     b.Property<long>("Id")
                         .HasColumnType("bigint")
@@ -462,7 +462,7 @@ namespace Verle.Data.Migrations
                     b.ToTable("order_statuses", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.Position", b =>
+            modelBuilder.Entity("Verle.Data.Models.Position", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -483,7 +483,7 @@ namespace Verle.Data.Migrations
                     b.ToTable("positions", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.ProductionOrder", b =>
+            modelBuilder.Entity("Verle.Data.Models.ProductionOrder", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -551,7 +551,7 @@ namespace Verle.Data.Migrations
                     b.ToTable("production_orders", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.ProductionOrderExecution", b =>
+            modelBuilder.Entity("Verle.Data.Models.ProductionOrderExecution", b =>
                 {
                     b.Property<long>("OrderId")
                         .HasColumnType("bigint")
@@ -572,7 +572,7 @@ namespace Verle.Data.Migrations
                     b.ToTable("production_order_executions", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.ProductionOrderExecutionEvent", b =>
+            modelBuilder.Entity("Verle.Data.Models.ProductionOrderExecutionEvent", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -610,7 +610,7 @@ namespace Verle.Data.Migrations
                     b.ToTable("production_order_execution_events", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.ProductionSpecification", b =>
+            modelBuilder.Entity("Verle.Data.Models.ProductionSpecification", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -654,7 +654,7 @@ namespace Verle.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Verle.Models.ProductionUnit", b =>
+            modelBuilder.Entity("Verle.Data.Models.ProductionUnit", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -711,7 +711,7 @@ namespace Verle.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Verle.Models.Sale", b =>
+            modelBuilder.Entity("Verle.Data.Models.Sale", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -801,7 +801,7 @@ namespace Verle.Data.Migrations
                     b.ToTable("sales", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.SalesChannel", b =>
+            modelBuilder.Entity("Verle.Data.Models.SalesChannel", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -822,7 +822,7 @@ namespace Verle.Data.Migrations
                     b.ToTable("sales_channels", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.Shift", b =>
+            modelBuilder.Entity("Verle.Data.Models.Shift", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -855,7 +855,7 @@ namespace Verle.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("Verle.Models.Unit", b =>
+            modelBuilder.Entity("Verle.Data.Models.Unit", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -876,9 +876,9 @@ namespace Verle.Data.Migrations
                     b.ToTable("units", (string)null);
                 });
 
-            modelBuilder.Entity("Verle.Models.Brand", b =>
+            modelBuilder.Entity("Verle.Data.Models.Brand", b =>
                 {
-                    b.HasOne("Verle.Models.BrandGroup", "Group")
+                    b.HasOne("Verle.Data.Models.BrandGroup", "Group")
                         .WithMany()
                         .HasForeignKey("GroupId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -888,23 +888,23 @@ namespace Verle.Data.Migrations
                     b.Navigation("Group");
                 });
 
-            modelBuilder.Entity("Verle.Models.Client", b =>
+            modelBuilder.Entity("Verle.Data.Models.Client", b =>
                 {
-                    b.HasOne("Verle.Models.ClientGroup", "ClientGroup")
+                    b.HasOne("Verle.Data.Models.ClientGroup", "ClientGroup")
                         .WithMany()
                         .HasForeignKey("ClientGroupId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_clients_client_groups_client_group_id");
 
-                    b.HasOne("Verle.Models.Counterpart", "Counterpart")
+                    b.HasOne("Verle.Data.Models.Counterpart", "Counterpart")
                         .WithOne()
-                        .HasForeignKey("Verle.Models.Client", "Id")
+                        .HasForeignKey("Verle.Data.Models.Client", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_clients_counterparts_id");
 
-                    b.HasOne("Verle.Models.SalesChannel", "SalesChannel")
+                    b.HasOne("Verle.Data.Models.SalesChannel", "SalesChannel")
                         .WithMany()
                         .HasForeignKey("SalesChannelId")
                         .HasConstraintName("fk_clients_sales_channels_sales_channel_id");
@@ -916,16 +916,16 @@ namespace Verle.Data.Migrations
                     b.Navigation("SalesChannel");
                 });
 
-            modelBuilder.Entity("Verle.Models.Employee", b =>
+            modelBuilder.Entity("Verle.Data.Models.Employee", b =>
                 {
-                    b.HasOne("Verle.Models.Department", "Department")
+                    b.HasOne("Verle.Data.Models.Department", "Department")
                         .WithMany()
                         .HasForeignKey("DepartmentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_employees_departments_department_id");
 
-                    b.HasOne("Verle.Models.Position", "Position")
+                    b.HasOne("Verle.Data.Models.Position", "Position")
                         .WithMany()
                         .HasForeignKey("PositionId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -937,9 +937,9 @@ namespace Verle.Data.Migrations
                     b.Navigation("Position");
                 });
 
-            modelBuilder.Entity("Verle.Models.Equipment", b =>
+            modelBuilder.Entity("Verle.Data.Models.Equipment", b =>
                 {
-                    b.HasOne("Verle.Models.Unit", "Unit")
+                    b.HasOne("Verle.Data.Models.Unit", "Unit")
                         .WithMany()
                         .HasForeignKey("UnitId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -949,15 +949,15 @@ namespace Verle.Data.Migrations
                     b.Navigation("Unit");
                 });
 
-            modelBuilder.Entity("Verle.Models.Nomenclatura", b =>
+            modelBuilder.Entity("Verle.Data.Models.Nomenclatura", b =>
                 {
-                    b.HasOne("Verle.Models.Brand", "Brand")
+                    b.HasOne("Verle.Data.Models.Brand", "Brand")
                         .WithMany()
                         .HasForeignKey("BrandId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_nomenclaturas_brands_brand_id");
 
-                    b.HasOne("Verle.Models.NomenclaturaClass", "NomenclaturaClass")
+                    b.HasOne("Verle.Data.Models.NomenclaturaClass", "NomenclaturaClass")
                         .WithMany()
                         .HasForeignKey("NomenclaturaClassId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -969,9 +969,9 @@ namespace Verle.Data.Migrations
                     b.Navigation("NomenclaturaClass");
                 });
 
-            modelBuilder.Entity("Verle.Models.NomenclaturaClass", b =>
+            modelBuilder.Entity("Verle.Data.Models.NomenclaturaClass", b =>
                 {
-                    b.HasOne("Verle.Models.NomenclaturaClass", "Parent")
+                    b.HasOne("Verle.Data.Models.NomenclaturaClass", "Parent")
                         .WithMany("Children")
                         .HasForeignKey("ParentId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -980,27 +980,27 @@ namespace Verle.Data.Migrations
                     b.Navigation("Parent");
                 });
 
-            modelBuilder.Entity("Verle.Models.ProductionOrder", b =>
+            modelBuilder.Entity("Verle.Data.Models.ProductionOrder", b =>
                 {
-                    b.HasOne("Verle.Models.Equipment", "Equipment")
+                    b.HasOne("Verle.Data.Models.Equipment", "Equipment")
                         .WithMany()
                         .HasForeignKey("EquipmentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_production_orders_equipments_equipment_id");
 
-                    b.HasOne("Verle.Models.Nomenclatura", "Nomenclatura")
+                    b.HasOne("Verle.Data.Models.Nomenclatura", "Nomenclatura")
                         .WithMany()
                         .HasForeignKey("NomenclaturaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_production_orders_nomenclaturas_nomenclatura_id");
 
-                    b.HasOne("Verle.Models.Shift", "Shift")
+                    b.HasOne("Verle.Data.Models.Shift", "Shift")
                         .WithMany()
                         .HasForeignKey("ShiftId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .HasConstraintName("fk_production_orders_shifts_shift_id");
 
-                    b.HasOne("Verle.Models.OrderStatus", "Status")
+                    b.HasOne("Verle.Data.Models.OrderStatus", "Status")
                         .WithMany()
                         .HasForeignKey("StatusId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1016,11 +1016,11 @@ namespace Verle.Data.Migrations
                     b.Navigation("Status");
                 });
 
-            modelBuilder.Entity("Verle.Models.ProductionOrderExecution", b =>
+            modelBuilder.Entity("Verle.Data.Models.ProductionOrderExecution", b =>
                 {
-                    b.HasOne("Verle.Models.ProductionOrder", "Order")
+                    b.HasOne("Verle.Data.Models.ProductionOrder", "Order")
                         .WithOne("Execution")
-                        .HasForeignKey("Verle.Models.ProductionOrderExecution", "OrderId")
+                        .HasForeignKey("Verle.Data.Models.ProductionOrderExecution", "OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_production_order_executions_production_orders_order_id");
@@ -1028,16 +1028,16 @@ namespace Verle.Data.Migrations
                     b.Navigation("Order");
                 });
 
-            modelBuilder.Entity("Verle.Models.ProductionOrderExecutionEvent", b =>
+            modelBuilder.Entity("Verle.Data.Models.ProductionOrderExecutionEvent", b =>
                 {
-                    b.HasOne("Verle.Models.ExecutionStatus", "ExecutionStatus")
+                    b.HasOne("Verle.Data.Models.ExecutionStatus", "ExecutionStatus")
                         .WithMany()
                         .HasForeignKey("ExecutionStatusId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_production_order_execution_events_execution_statuses_execut");
 
-                    b.HasOne("Verle.Models.ProductionOrder", "Order")
+                    b.HasOne("Verle.Data.Models.ProductionOrder", "Order")
                         .WithMany()
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1049,16 +1049,16 @@ namespace Verle.Data.Migrations
                     b.Navigation("Order");
                 });
 
-            modelBuilder.Entity("Verle.Models.ProductionSpecification", b =>
+            modelBuilder.Entity("Verle.Data.Models.ProductionSpecification", b =>
                 {
-                    b.HasOne("Verle.Models.Nomenclatura", "NomenclaturaInput")
+                    b.HasOne("Verle.Data.Models.Nomenclatura", "NomenclaturaInput")
                         .WithMany()
                         .HasForeignKey("NomenclaturaIdInput")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_production_specifications_nomenclaturas_nomenclatura_id_inp");
 
-                    b.HasOne("Verle.Models.Nomenclatura", "NomenclaturaOutput")
+                    b.HasOne("Verle.Data.Models.Nomenclatura", "NomenclaturaOutput")
                         .WithMany()
                         .HasForeignKey("NomenclaturaIdOutput")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1070,16 +1070,16 @@ namespace Verle.Data.Migrations
                     b.Navigation("NomenclaturaOutput");
                 });
 
-            modelBuilder.Entity("Verle.Models.Sale", b =>
+            modelBuilder.Entity("Verle.Data.Models.Sale", b =>
                 {
-                    b.HasOne("Verle.Models.Counterpart", "Counterpart")
+                    b.HasOne("Verle.Data.Models.Counterpart", "Counterpart")
                         .WithMany()
                         .HasForeignKey("CounterpartId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired()
                         .HasConstraintName("fk_sales_counterparts_counterpart_id");
 
-                    b.HasOne("Verle.Models.Nomenclatura", "Nomenclatura")
+                    b.HasOne("Verle.Data.Models.Nomenclatura", "Nomenclatura")
                         .WithMany()
                         .HasForeignKey("NomenclaturaId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1091,12 +1091,12 @@ namespace Verle.Data.Migrations
                     b.Navigation("Nomenclatura");
                 });
 
-            modelBuilder.Entity("Verle.Models.NomenclaturaClass", b =>
+            modelBuilder.Entity("Verle.Data.Models.NomenclaturaClass", b =>
                 {
                     b.Navigation("Children");
                 });
 
-            modelBuilder.Entity("Verle.Models.ProductionOrder", b =>
+            modelBuilder.Entity("Verle.Data.Models.ProductionOrder", b =>
                 {
                     b.Navigation("Execution");
                 });

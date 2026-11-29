@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Verle.Models;
+namespace Verle.Data.Models;
 
 public class SalesChannel
 {
@@ -9,8 +9,11 @@ public class SalesChannel
     [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public long Id { get; set; }
 
-    [Required(ErrorMessage = "Введите название канала продаж.")]
-    [StringLength(255, ErrorMessage = "Название канала не должно превышать 255 символов.")]
-    [Display(Name = "Канал продаж")]
+    [Required(ErrorMessage = "Введите название")]
+    [StringLength(255, ErrorMessage = "Название не должно превышать 255 символов.")]
+    [Display(Name = "Название")]
     public string Name { get; set; } = string.Empty;
+
+    public long ParentId { get; set; }
+    public SalesChannel? Parent { get; set; }
 }

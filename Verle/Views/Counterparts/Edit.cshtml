@@ -59,26 +59,25 @@
             </div>
 
             <div class="mb-3">
-                <label asp-for="SelectedCounterpartGroupId"
+                <label asp-for="SelectedSalesChannelId"
                        class="form-label"></label>
 
-                <select asp-for="SelectedCounterpartGroupId"
-                        asp-items="Model.CounterpartGroupOptions"
+                <select asp-for="SelectedSalesChannelId"
+                        asp-items="Model.SalesChannelOptions"
                         class="form-select">
                     <option value="">Без группы</option>
                 </select>
-
-                <span asp-validation-for="SelectedCounterpartGroupId"
-                      class="text-danger"></span>
             </div>
 
             <div class="mb-3">
-                <a asp-controller="CounterpartGroups"
-                   asp-action="Create"
-                   target="_blank"
-                   rel="noopener">
-                    Добавить новую группу контрагентов
-                </a>
+                <label asp-for="SelectedClientId"
+                       class="form-label"></label>
+
+                <select asp-for="SelectedClientId"
+                        asp-items="Model.ClientOptions"
+                        class="form-select">
+                    <option value="">новый</option>
+                </select>
             </div>
 
             <div class="d-flex gap-2 mt-4">

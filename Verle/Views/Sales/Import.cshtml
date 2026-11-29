@@ -120,7 +120,8 @@
                     <tr>
                         <th scope="col">Код 1С</th>
                         <th scope="col">Наименование из 1С</th>
-                        <th scope="col">Группа контрагентов</th>
+                        <th scope="col">Клиент</th>
+                        <th scope="col">Канал продаж</th>
                         <th scope="col">Действие</th>
                     </tr>
                 </thead>
@@ -146,13 +147,29 @@
                             </td>
 
                             <td>
-                                <select name="SelectedCounterpartGroupId"
+                                <select name="SelectedClientId"
                                         class="form-select form-select-sm"
-                                        aria-label="Группа контрагентов для @item.Id1C">
+                                        aria-label="Клиент">
 
-                                    <option value="">Без группы</option>
+                                    <option>Новый</option>
 
-                                    @foreach (var option in Model.CounterpartOptions.CounterpartGroupOptions)
+                                    @foreach (var option in Model.CounterpartOptions.ClientOptions)
+                                    {
+                                        <option value="@option.Value">
+                                            @option.Text
+                                        </option>
+                                    }
+                                </select>
+                            </td>
+
+                            <td>
+                                <select name="SelectedSaleChannelId"
+                                        class="form-select form-select-sm"
+                                        aria-label="Канал продаж">
+
+                                    <option value=""></option>
+
+                                    @foreach (var option in Model.CounterpartOptions.SalesChannelOptions)
                                     {
                                         <option value="@option.Value">
                                             @option.Text
@@ -222,8 +239,6 @@
                         <th scope="col">Код 1С</th>
                         <th scope="col">Наименование из 1С</th>
                         <th scope="col">Класс номенклатуры</th>
-                        <th scope="col">Класс SKU</th>
-                        <th scope="col">Тип продукта</th>
                         <th scope="col">Бренд</th>
                         <th scope="col">Действие</th>
                     </tr>
@@ -305,7 +320,6 @@
     <script src="~/js/nomenclatura-classifications.js"
              asp-append-version="true"></script>
 
-    <script>
     <script>
         (() => {
             "use strict";

@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Verle.Data;
-using Verle.Models;
+using Verle.Data.Models;
 using Verle.Services;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Verle.ViewModels;
@@ -22,7 +22,7 @@ public class SalesController : Controller
         SalesImportService importService,
         ILogger<SalesController> logger)
     {
-        _context = context;
+            _context = context;
         _importService = importService;
         _logger = logger;
     }
@@ -163,14 +163,25 @@ public class SalesController : Controller
     SalesImportViewModel model,
     CancellationToken cancellationToken)
     {
-        // Загружаем группы, только если есть неизвестные контрагенты.
+        // Загружаем каналы продаж, только если есть неизвестные контрагенты.
         if (model.UnknownCounterparts.Count > 0)
         {
-            model.CounterpartOptions.CounterpartGroupOptions =
-                await _context.ClientGroups
+            model.CounterpartOptions.SalesChannelOptions =
+                await _context.SalesChannels
                     .AsNoTracking()
                     .OrderBy(x => x.Name)
                     .ThenBy(x => x.Id)
+                    .Select(x => new SelectListItem
+                    {
+                        Value = x.Id.ToString(),
+                        Text = x.Name
+                    })
+                    .ToListAsync(cancellationToken);
+
+            model.CounterpartOptions.ClientOptions =
+                await _context.Clients
+                    .AsNoTracking()
+                    .OrderBy(x => x.Name)
                     .Select(x => new SelectListItem
                     {
                         Value = x.Id.ToString(),

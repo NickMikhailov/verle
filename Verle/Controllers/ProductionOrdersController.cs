@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using Verle.Data;
-using Verle.Models;
+using Verle.Data.Models;
 using Verle.ViewModels;
 using System.Globalization;
 using Microsoft.AspNetCore.Authorization;

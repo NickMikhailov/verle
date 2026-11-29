@@ -5,7 +5,7 @@ using CsvHelper.Configuration;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Verle.Data;
-using Verle.Models;
+using Verle.Data.Models;
 using Verle.ViewModels;
 
 namespace Verle.Services;

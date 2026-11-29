@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Verle.Api.DTO;
 using Verle.Data;
-using Verle.Models;
+using Verle.Data.Models;
 
 namespace Verle.Api.Controllers;
 

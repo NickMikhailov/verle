@@ -1,4 +1,4 @@
-namespace Verle.Models;
+namespace Verle.Data.Models;
 
 public class ErrorViewModel
 {

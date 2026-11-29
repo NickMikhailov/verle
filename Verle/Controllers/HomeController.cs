@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
-using Verle.Models;
+using Verle.Data.Models;
 
 namespace Verle.Controllers
 {

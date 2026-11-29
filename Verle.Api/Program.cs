@@ -22,7 +22,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowSpecificOrigin", policy =>
     {
-        policy.WithOrigins("http://localhost:51491")
+        policy.AllowAnyOrigin() // TODO fix for production WithOrigins("http://localhost:51491")
               .AllowAnyHeader()
               .AllowAnyMethod();
     });

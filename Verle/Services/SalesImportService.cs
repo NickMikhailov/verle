@@ -5,7 +5,7 @@ using CsvHelper.Configuration;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Verle.Data;
-using Verle.Models;
+using Verle.Data.Models;
 using Verle.ViewModels;
 
 namespace Verle.Services;
@@ -253,12 +253,8 @@ public class SalesImportService
                 StringComparer.Ordinal);
 
         result.UnknownCounterparts = prepared.Rows
-            .Where(row =>
-                !prepared.CounterpartIds.ContainsKey(
-                    row.CounterpartId1C))
-            .GroupBy(
-                row => row.CounterpartId1C,
-                StringComparer.Ordinal)
+            .Where(row => !prepared.CounterpartIds.ContainsKey(row.CounterpartId1C))
+            .GroupBy(row => row.CounterpartId1C, StringComparer.Ordinal)
             .Select(group => new UnknownReferenceViewModel
             {
                 Id1C = group.Key,

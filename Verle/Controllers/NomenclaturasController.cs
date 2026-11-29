@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Verle.Data;
-using Verle.Models;
+using Verle.Data.Models;
 using Verle.ViewModels;
 
 namespace Verle.Controllers
@@ -162,7 +162,9 @@ namespace Verle.Controllers
             var item = new Nomenclatura
             {
                 Name = NormalizeName(model.Name),
-                Id1C = NormalizeId1C(model.Id1C)!
+                Id1C = NormalizeId1C(model.Id1C)!,
+                BrandId = model.SelectedBrandId,
+                NomenclaturaClassId = model.SelectedClassId!.Value,
             };
 
             _context.Nomenclaturas.Add(item);

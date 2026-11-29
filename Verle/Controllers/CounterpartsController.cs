@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Verle.Data;
-using Verle.Models;
+using Verle.Data.Models;
 using Verle.ViewModels;
 
 namespace Verle.Controllers
@@ -60,7 +60,7 @@ namespace Verle.Controllers
                 Name = name?.Trim() ?? string.Empty
             };
 
-            await LoadCounterpartGroupOptionsAsync(model);
+            await LoadOptionsAsync(model);
 
             return View(model);
         }
@@ -72,8 +72,6 @@ namespace Verle.Controllers
             CounterpartFormViewModel model)
         {
             NormalizeModel(model);
-
-            await ValidateCounterpartGroupAsync(model);
 
             ValidateRequiredFields(model);
 
@@ -89,7 +87,7 @@ namespace Verle.Controllers
 
             if (!ModelState.IsValid)
             {
-                await LoadCounterpartGroupOptionsAsync(model);
+                await LoadOptionsAsync(model);
 
                 return View(model);
             }
@@ -114,7 +112,7 @@ namespace Verle.Controllers
                     "Не удалось сохранить контрагента. " +
                     "Возможно, такой ID уже существует.");
 
-                await LoadCounterpartGroupOptionsAsync(model);
+                await LoadOptionsAsync(model);
 
                 return View(model);
             }
@@ -148,7 +146,7 @@ namespace Verle.Controllers
                 Name = counterpart.Name,
             };
 
-            await LoadCounterpartGroupOptionsAsync(model);
+            await LoadOptionsAsync(model);
 
             return View(model);
         }
@@ -167,8 +165,6 @@ namespace Verle.Controllers
 
             NormalizeModel(model);
 
-            await ValidateCounterpartGroupAsync(model);
-
             ValidateRequiredFields(model);
 
             var id1CExists = await _context.Counterparts
@@ -185,7 +181,7 @@ namespace Verle.Controllers
 
             if (!ModelState.IsValid)
             {
-                await LoadCounterpartGroupOptionsAsync(model);
+                await LoadOptionsAsync(model);
 
                 return View(model);
             }
@@ -223,7 +219,7 @@ namespace Verle.Controllers
                     "Контрагент был изменён другим пользователем. " +
                     "Обновите страницу и повторите попытку.");
 
-                await LoadCounterpartGroupOptionsAsync(model);
+                await LoadOptionsAsync(model);
 
                 return View(model);
             }
@@ -234,7 +230,7 @@ namespace Verle.Controllers
                     "Не удалось сохранить изменения. " +
                     "Возможно, такой ID уже существует.");
 
-                await LoadCounterpartGroupOptionsAsync(model);
+                await LoadOptionsAsync(model);
 
                 return View(model);
             }
@@ -308,15 +304,13 @@ namespace Verle.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateFromImport(
-            [Bind("Id1C,Name,SelectedCounterpartGroupId")]
+            [Bind("Id1C,Name,SelectedSalesChannelId")]
     CounterpartFormViewModel model,
             CancellationToken cancellationToken)
         {
             NormalizeModel(model);
 
             ValidateRequiredFields(model);
-
-            await ValidateCounterpartGroupAsync(model);
 
             var id1CExists = await _context.Counterparts
                 .AnyAsync(
@@ -343,10 +337,37 @@ namespace Verle.Controllers
                 Name = model.Name,
 
                 // В файле импорта ИНН не передаётся.
-                INN = null
+                INN = null,
             };
 
             _context.Counterparts.Add(counterpart);
+
+            if (model.SelectedClientId.HasValue)
+            {
+                _context.ClientCounterparts.Add(new ClientCounterpart
+                {
+                    ClientId = model.SelectedClientId.Value,
+                    CounterpartId = counterpart.Id
+                });
+            }
+            else
+            {
+                var client = new Client
+                {
+                    Id = counterpart.Id,
+                    Name = counterpart.Name,
+                };
+                
+                _context.Clients.Add(client);
+
+                var clientCounterpart = new ClientCounterpart
+                {
+                    Client = client,
+                    Counterpart = counterpart
+                };
+
+                _context.ClientCounterparts.Add(clientCounterpart);
+            }
 
             try
             {
@@ -394,11 +415,12 @@ namespace Verle.Controllers
                 errors
             });
         }
-        private async Task LoadCounterpartGroupOptionsAsync(
+        
+        private async Task LoadOptionsAsync(
             CounterpartFormViewModel model)
         {
-            model.CounterpartGroupOptions =
-                await _context.ClientGroups
+            model.SalesChannelOptions =
+                await _context.SalesChannels
                     .AsNoTracking()
                     .OrderBy(x => x.Name)
                     .ThenBy(x => x.Id)
@@ -408,26 +430,17 @@ namespace Verle.Controllers
                         Text = x.Name
                     })
                     .ToListAsync();
-        }
 
-        private async Task ValidateCounterpartGroupAsync(
-            CounterpartFormViewModel model)
-        {
-            if (!model.SelectedCounterpartGroupId.HasValue)
-            {
-                return;
-            }
-
-            var exists = await _context.ClientGroups
-                .AnyAsync(x =>
-                    x.Id == model.SelectedCounterpartGroupId.Value);
-
-            if (!exists)
-            {
-                ModelState.AddModelError(
-                    nameof(model.SelectedCounterpartGroupId),
-                    "Выбранная группа контрагентов не существует.");
-            }
+            model.ClientOptions =
+                await _context.Clients
+                    .AsNoTracking()
+                    .OrderBy(x => x.Name)
+                    .Select(x => new SelectListItem
+                    {
+                        Value = x.Id.ToString(),
+                        Text = x.Name
+                    })
+                    .ToListAsync();
         }
 
         private static void NormalizeModel(
@@ -435,11 +448,11 @@ namespace Verle.Controllers
         {
             model.Id1C = model.Id1C?.Trim() ?? string.Empty;
 
-            model.INN = string.IsNullOrWhiteSpace(model.INN)
+            model.INN = string.IsNullOrWhiteSpace(model.INN?.Trim())
                 ? null
                 : model.INN.Trim();
 
-            model.Name = model.Name?.Trim() ?? string.Empty;
+            model.Name = model.Name.Trim();
         }
 
         private void ValidateRequiredFields(

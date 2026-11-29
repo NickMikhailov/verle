@@ -1,11 +1,12 @@
-﻿namespace Verle.Models;
+﻿using Microsoft.EntityFrameworkCore;
 
+namespace Verle.Data.Models;
+
+[Index(nameof(Name), IsUnique = true)]
 public class Client
 {
     public long Id { get; set; }
-    public required Counterpart Counterpart { get; set; }
-    public long ClientGroupId { get; set; }
-    public required ClientGroup ClientGroup { get; set; }
-    public SalesChannel? SalesChannel { get; set; }
+    public required string Name { get; set; }
     public long? SalesChannelId { get; set; }
+    public SalesChannel? SalesChannel { get; set; }
 }

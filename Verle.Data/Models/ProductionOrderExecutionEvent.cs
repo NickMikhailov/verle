@@ -2,7 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Verle.Models;
+namespace Verle.Data.Models;
 
 public class ProductionOrderExecutionEvent
 {

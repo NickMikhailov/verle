@@ -22,10 +22,17 @@ public class CounterpartFormViewModel
     [Display(Name = "Наименование")]
     public string Name { get; set; } = string.Empty;
 
+    [Display(Name = "Канал продаж")]
+    public long? SelectedSalesChannelId { get; set; }
+
     [Display(Name = "Клиент")]
-    public long? SelectedCounterpartGroupId { get; set; }
+    public long? SelectedClientId { get; set; }
 
     [ValidateNever]
-    public IEnumerable<SelectListItem> CounterpartGroupOptions { get; set; }
+    public IEnumerable<SelectListItem> SalesChannelOptions { get; set; }
+        = Array.Empty<SelectListItem>();
+
+    [ValidateNever]
+    public IEnumerable<SelectListItem> ClientOptions { get; set; }
         = Array.Empty<SelectListItem>();
 }

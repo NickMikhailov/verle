@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Verle.Models;
+using Verle.Data.Models;
 
 namespace Verle.Data
 {
@@ -10,8 +10,8 @@ namespace Verle.Data
         public DbSet<Brand> Brands { get; set; }
         public DbSet<BrandGroup> BrandGroups { get; set; }
         public DbSet<Client> Clients { get; set; }
-        public DbSet<ClientGroup> ClientGroups { get; set; }
         public DbSet<Counterpart> Counterparts { get; set; }
+        public DbSet<ClientCounterpart> ClientCounterparts { get; set; }
         public DbSet<Department> Departments { get; set; }
         public DbSet<Employee> Employees { get; set; }
         public DbSet<Equipment> Equipments { get; set; }
@@ -66,6 +66,12 @@ namespace Verle.Data
             modelBuilder.Entity<OrderStatus>()
                 .HasIndex(x => x.Name)
                 .IsUnique();
+
+            modelBuilder.Entity<SalesChannel>()
+                .HasOne(x => x.Parent)
+                .WithMany()
+                .HasForeignKey(x => x.ParentId)
+                .OnDelete(DeleteBehavior.ClientCascade);
 
             // ===== Составные и обычные индексы =====
 
@@ -279,19 +285,6 @@ namespace Verle.Data
                 entity.HasOne(x => x.Brand)
                     .WithMany()
                     .HasForeignKey(x => x.BrandId)
-                    .OnDelete(DeleteBehavior.Restrict);
-            });
-
-            modelBuilder.Entity<Client>(entity =>
-            {
-                entity.HasOne(x => x.ClientGroup)
-                    .WithMany()
-                    .HasForeignKey(x => x.ClientGroupId )
-                    .OnDelete(DeleteBehavior.Restrict);
-
-                entity.HasOne(x => x.Counterpart)
-                    .WithOne()
-                    .HasForeignKey<Client>(x => x.Id)
                     .OnDelete(DeleteBehavior.Restrict);
             });
         }

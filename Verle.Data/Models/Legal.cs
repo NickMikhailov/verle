@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Verle.Models;
+namespace Verle.Data.Models;
 
 public class Legal
 {

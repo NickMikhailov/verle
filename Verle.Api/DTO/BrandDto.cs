@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using Verle.Models;
+using Verle.Data.Models;
 
 namespace Verle.Api.DTO;
 
