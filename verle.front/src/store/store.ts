@@ -1,4 +1,4 @@
-import { configureStore, isRejected, type Middleware, type SerializedError } from '@reduxjs/toolkit';
+import { configureStore, isRejected, type Middleware } from '@reduxjs/toolkit';
 import { type TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
 import { api } from './api';
 import toastReducer, { showError /*, showInfo, showWarning */ } from './toastSlice';

@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { buildNomenclaturaClassesTree, type NomenclaturaNode } from "../../types/NomenclaturaClass";
 
 function NomenclaturaEdit({ id, onOk, onCancel }: { id: number, onOk: () => void, onCancel: () => void }) {
-  const { data, isLoading, refetch } = useGetNomenclaturaQuery(id, { skip: id <= 0 });
+  const { data, isLoading } = useGetNomenclaturaQuery(id, { skip: id <= 0 });
   const { data: brands, isLoading: brandsIsLoading } = useGetBrandsQuery();
   const { data: nomenclaturaClasses, isLoading: nomenclaturaClassesIsLoading } = useGetNomenclaturaClassesQuery();
   const [updateNomenclatura] = useUpdateNomenclaturaMutation();

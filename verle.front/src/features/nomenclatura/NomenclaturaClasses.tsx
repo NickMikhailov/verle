@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Tree, Spin, Dropdown, type InputRef, Input } from 'antd';
-import type { DataNode } from 'antd/es/tree';
 import { useCreateNomenclaturaClassMutation, useDeleteNomenclaturaClassMutation, useGetNomenclaturaClassesQuery, useUpdateNomenclaturaClassMutation } from '../../store/api';
 import { buildNomenclaturaClassesTree, type NomenclaturaNode } from '../../types/NomenclaturaClass';
 import modal from 'antd/es/modal';

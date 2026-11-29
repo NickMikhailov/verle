@@ -4,7 +4,6 @@ import type { Brand } from '../types/Brand';
 import type { NomenclaturaClass } from '../types/NomenclaturaClass';
 import type { DictionaryRecord } from '../types/shared.types';
 import type { Nomenclatura } from '../types/Nomenclatura';
-import Brands from '../features/nomenclatura/brands/Brands';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function createVerleApi() {
