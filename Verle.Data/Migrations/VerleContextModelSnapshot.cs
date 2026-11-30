@@ -141,12 +141,6 @@ namespace Verle.Data.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("id1c");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("character varying(255)")
-                        .HasColumnName("name");
-
                     b.HasKey("Id")
                         .HasName("pk_counterparts");
 
@@ -318,11 +312,8 @@ namespace Verle.Data.Migrations
             modelBuilder.Entity("Verle.Data.Models.Legal", b =>
                 {
                     b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("bigint")
                         .HasColumnName("id");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("FullName")
                         .IsRequired()
@@ -331,7 +322,8 @@ namespace Verle.Data.Migrations
                         .HasColumnName("full_name");
 
                     b.Property<string>("ShortName")
-                        .HasColumnType("text")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
                         .HasColumnName("short_name");
 
                     b.HasKey("Id")
@@ -957,6 +949,18 @@ namespace Verle.Data.Migrations
                         .HasConstraintName("fk_equipments_units_unit_id");
 
                     b.Navigation("Unit");
+                });
+
+            modelBuilder.Entity("Verle.Data.Models.Legal", b =>
+                {
+                    b.HasOne("Verle.Data.Models.Counterpart", "Counterpart")
+                        .WithOne()
+                        .HasForeignKey("Verle.Data.Models.Legal", "Id")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_legals_counterparts_id");
+
+                    b.Navigation("Counterpart");
                 });
 
             modelBuilder.Entity("Verle.Data.Models.Nomenclatura", b =>

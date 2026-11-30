@@ -264,6 +264,12 @@ namespace Verle.Data
                     .OnDelete(DeleteBehavior.Restrict);
             });
 
+            modelBuilder.Entity<Legal>()
+                .HasOne(l => l.Counterpart)
+                .WithOne()
+                .HasForeignKey<Legal>(l => l.Id)
+                .OnDelete(DeleteBehavior.Cascade);
+
             // ===== Связи «один-к-одному» с PK = FK =====
 
             modelBuilder.Entity<NomenclaturaClass>()

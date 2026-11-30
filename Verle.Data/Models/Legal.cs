@@ -4,12 +4,17 @@ namespace Verle.Data.Models;
 
 public class Legal
 {
+    [Key]
     public long Id { get; set; }
 
-    [Required(ErrorMessage = "Введите название.")]
-    [StringLength(255, ErrorMessage = "Название не должно превышать 255 символов.")]
-    [Display(Name = "Название")]
+    public Counterpart Counterpart { get; set; } = null!;
+
+    [Required(ErrorMessage = "Введите полное наименование.")]
+    [StringLength(255, ErrorMessage = "Полное наименование не должно превышать 255 символов.")]
+    [Display(Name = "Полное наименование")]
     public required string FullName { get; set; }
 
+    [StringLength(255, ErrorMessage = "Краткое наименование не должно превышать 255 символов.")]
+    [Display(Name = "Краткое наименование")]
     public string? ShortName { get; set; }
 }

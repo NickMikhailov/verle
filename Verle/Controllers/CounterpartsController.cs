@@ -21,8 +21,7 @@ namespace Verle.Controllers
         {
             var counterparts = await _context.Counterparts
                 .AsNoTracking()
-                .OrderBy(x => x.Name)
-                .ThenBy(x => x.Id)
+                .OrderBy(x => x.Id)
                 .ToListAsync();
 
             return View(counterparts);
@@ -96,7 +95,6 @@ namespace Verle.Controllers
             {
                 Id1C = model.Id1C,
                 INN = model.INN,
-                Name = model.Name,
             };
 
             _context.Counterparts.Add(counterpart);
@@ -143,7 +141,6 @@ namespace Verle.Controllers
                 Id = counterpart.Id,
                 Id1C = counterpart.Id1C,
                 INN = counterpart.INN,
-                Name = counterpart.Name,
             };
 
             await LoadOptionsAsync(model);
@@ -198,7 +195,6 @@ namespace Verle.Controllers
 
             counterpart.Id1C = model.Id1C;
             counterpart.INN = model.INN;
-            counterpart.Name = model.Name;
 
             try
             {
@@ -334,13 +330,18 @@ namespace Verle.Controllers
             var counterpart = new Counterpart
             {
                 Id1C = model.Id1C,
-                Name = model.Name,
 
                 // В файле импорта ИНН не передаётся.
                 INN = null,
             };
 
             _context.Counterparts.Add(counterpart);
+
+            _context.Legals.Add(new Legal
+            {
+                Counterpart = counterpart,
+                FullName = model.Name,
+            });
 
             if (model.SelectedClientId.HasValue)
             {
@@ -355,7 +356,7 @@ namespace Verle.Controllers
                 var client = new Client
                 {
                     Id = counterpart.Id,
-                    Name = counterpart.Name,
+                    Name = model.Name,
                 };
                 
                 _context.Clients.Add(client);

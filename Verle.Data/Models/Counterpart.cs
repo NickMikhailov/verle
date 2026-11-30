@@ -17,9 +17,4 @@ public class Counterpart
     [StringLength(12, ErrorMessage = "ИНН не должен превышать 12 символов.")]
     [Display(Name = "ИНН")]
     public string? INN { get; set; }
-
-    [Required(ErrorMessage = "Введите наименование контрагента.")]
-    [StringLength(255, ErrorMessage = "Наименование не должно превышать 255 символов.")]
-    [Display(Name = "Наименование")]
-    public required string Name { get; set; }
 }

@@ -112,8 +112,8 @@ export interface HierarchyTreeProps
   ];
 
   delete?: readonly [
-    TypedMutationTrigger<Hierarchy, number, BaseQuery>,
-    TypedUseMutationResult<Hierarchy, number, BaseQuery>
+    TypedMutationTrigger<void, number, BaseQuery>,
+    TypedUseMutationResult<void, number, BaseQuery>
   ];
 
   allowEdit?: boolean;

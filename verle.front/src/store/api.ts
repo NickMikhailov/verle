@@ -125,9 +125,6 @@ export function createVerleApi() {
         //invalidatesTags: ['SalesChannels']
       }),
 
-
-
-
       getNomenclaturas: builder.query<Nomenclatura[], void>({
         query: () => `Nomenclatura`,
         providesTags: ['Nomenclatura'],
