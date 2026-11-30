@@ -4,8 +4,8 @@ import { ConfigProvider, Menu, theme, type MenuProps } from 'antd';
 import { store } from './store/store'
 import { Provider } from 'react-redux'
 import Nomenclatura from './features/nomenclatura/Nomenclatura';
-import NomenclaturaClasses from './features/nomenclatura/NomenclaturaClasses';
 import Brands from './features/nomenclatura/brands/Brands';
+import NomenclaturaClassesTree from './features/nomenclatura/NomenclaturaClassesTree';
 
 type MenuItem = Required<MenuProps>['items'][number] & {
   component?: ReactNode,
@@ -20,7 +20,7 @@ const items: MenuItem[] = [
       {
         label: 'Классы номенклатуры',
         key: 'nomenclatura_classes',
-        component: <NomenclaturaClasses />,
+        component: <NomenclaturaClassesTree />,
       },
       {
         label: 'Бренды',

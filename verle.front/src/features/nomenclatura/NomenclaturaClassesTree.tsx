@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Tree, Spin, Dropdown, type InputRef, Input } from 'antd';
+import { Tree, Spin, Dropdown, type InputRef, Input, type TreeProps } from 'antd';
 import { useCreateNomenclaturaClassMutation, useDeleteNomenclaturaClassMutation, useGetNomenclaturaClassesQuery, useUpdateNomenclaturaClassMutation } from '../../store/api';
 import { buildNomenclaturaClassesTree, type NomenclaturaNode } from '../../types/NomenclaturaClass';
 import modal from 'antd/es/modal';
@@ -86,7 +86,13 @@ const findParent = (
   return { found: false, parent: null };
 };
 
-const NomenclaturaClasses: React.FC = () => {
+interface NomenclaturaClassesTreeProps extends Omit<TreeProps<NomenclaturaNode>, 'treeData'> {
+  allowEdit?: boolean,
+}
+
+const NomenclaturaClassesTree = (props: NomenclaturaClassesTreeProps) => {
+  const { defaultExpandedKeys: propsExpandedKeys, titleRender: propsTitleRender, allowEdit, ...rest } = props;
+
   const { data, isLoading } = useGetNomenclaturaClassesQuery();
   const [createNomenclaturaClass] = useCreateNomenclaturaClassMutation();
   const [updateNomenclaturaClass] = useUpdateNomenclaturaClassMutation();
@@ -102,7 +108,7 @@ const NomenclaturaClasses: React.FC = () => {
   const [editingId, setEditingId] = useState<number | undefined>(undefined);
   const inputRef = useRef<InputRef>(null);
 
-  const defaultExpandedKeys = data?.filter((x) => x.parentId === null).map((x) => x.id.toString()) ?? [];
+  const defaultExpandedKeys = propsExpandedKeys ?? data?.filter((x) => x.parentId === null).map((x) => x.id.toString()) ?? [];
 
   const dragKeyRef = useRef<number | null>(null);
   const [hoverKey, setHoverKey] = useState<number | null>(null);
@@ -244,7 +250,7 @@ const NomenclaturaClasses: React.FC = () => {
           }}
         >
           {editingId !== nodeData.id
-            ? nodeData.name as React.ReactNode
+            ? propsTitleRender?.(nodeData) ?? (nodeData.name as React.ReactNode)
             : (
               <Input
                 onKeyDown={e => e.stopPropagation()}
@@ -280,4 +286,4 @@ const NomenclaturaClasses: React.FC = () => {
   );
 };
 
-export default NomenclaturaClasses;
+export default NomenclaturaClassesTree;

@@ -1,9 +1,9 @@
-import { Form, Input, Modal, Select, Spin, Tree, type FormProps, } from "antd";
+import { Form, Input, Modal, Select, Spin, type FormProps, } from "antd";
 import { useCreateNomenclaturaMutation, useGetBrandsQuery, useGetNomenclaturaClassesQuery, useGetNomenclaturaQuery, useUpdateNomenclaturaMutation } from "../../store/api";
 import type { Nomenclatura } from "../../types/Nomenclatura";
 import { useForm } from "antd/es/form/Form";
-import { useEffect, useState } from "react";
-import { buildNomenclaturaClassesTree, type NomenclaturaNode } from "../../types/NomenclaturaClass";
+import { useState } from "react";
+import NomenclaturaClassesTree from "./NomenclaturaClassesTree";
 
 function NomenclaturaEdit({ id, onOk, onCancel }: { id: number, onOk: () => void, onCancel: () => void }) {
   const { data, isLoading } = useGetNomenclaturaQuery(id, { skip: id <= 0 });
@@ -30,14 +30,6 @@ function NomenclaturaEdit({ id, onOk, onCancel }: { id: number, onOk: () => void
   };
 
   const [form] = useForm();
-
-  const [treeData, setTreeData] = useState<NomenclaturaNode[]>(nomenclaturaClasses ? buildNomenclaturaClassesTree(nomenclaturaClasses) : []);
-  useEffect(() => {
-    if (nomenclaturaClasses) {
-      var t = buildNomenclaturaClassesTree(nomenclaturaClasses);
-      setTreeData(t[0].children!);
-    }
-  }, [nomenclaturaClasses]);
 
   const [open, setOpen] = useState(false);
 
@@ -72,9 +64,8 @@ function NomenclaturaEdit({ id, onOk, onCancel }: { id: number, onOk: () => void
             onOpenChange={setOpen}
             labelRender={e => nomenclaturaClasses?.find(x => x.id === e.value)?.name ?? ''}
             popupRender={() => (
-              <Tree
+              <NomenclaturaClassesTree
                 defaultExpandedKeys={[0]}
-                treeData={treeData}
                 titleRender={x => x.name}
                 onSelect={e => {
                   form.setFieldValue('classId', e[0]);
