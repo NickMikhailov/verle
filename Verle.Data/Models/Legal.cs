@@ -17,4 +17,9 @@ public class Legal
     [StringLength(255, ErrorMessage = "Краткое наименование не должно превышать 255 символов.")]
     [Display(Name = "Краткое наименование")]
     public string? ShortName { get; set; }
+
+    [Required(ErrorMessage = "Введите ID контрагента из 1С.")]
+    [StringLength(100, ErrorMessage = "ID из 1С не должен превышать 100 символов.")]
+    [Display(Name = "ID в 1С")]
+    public required string Id1C { get; set; }
 }

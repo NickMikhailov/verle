@@ -2,7 +2,7 @@
 
 namespace Verle.Api.DTO;
 
-public class UpdataLegalDto
+public class UpdateLegalDto
 {
     [Required]
     public long Id { get; set; }

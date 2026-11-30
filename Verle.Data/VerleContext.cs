@@ -44,10 +44,10 @@ namespace Verle.Data
                 .IsUnique()
                 .HasDatabaseName("ux_nomenclatura_id1c");
 
-            modelBuilder.Entity<Counterpart>()
+            modelBuilder.Entity<Legal>()
                 .HasIndex(x => x.Id1C)
                 .IsUnique()
-                .HasDatabaseName("ux_counterpart_id1c");
+                .HasDatabaseName("ux_legal_id1c");
 
             modelBuilder.Entity<ProductionOrder>()
                 .HasIndex(x => x.Id1C)

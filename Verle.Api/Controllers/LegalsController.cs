@@ -22,12 +22,13 @@ public class LegalsController : ControllerBase
             x.FullName,
             x.ShortName,
             x.Counterpart.INN,
-            x.Counterpart.Id1C,
+            x.Id1C,
         }).ToArrayAsync());
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<object>> Get(long id) =>
-        Ok(await Context.Legals
+    public async Task<ActionResult<object>> Get([FromRoute] long id)
+    {
+        var l = await Context.Legals
             .Include(x => x.Counterpart)
             .AsNoTracking()
             .Where(x => x.Id == id)
@@ -37,8 +38,14 @@ public class LegalsController : ControllerBase
                 x.FullName,
                 x.ShortName,
                 x.Counterpart.INN,
-                x.Counterpart.Id1C,
-            }).SingleOrDefaultAsync());
+                x.Id1C,
+            }).SingleOrDefaultAsync();
+        
+        if (l == null)
+            return NotFound();
+        
+        return Ok(l);
+    }
 
 
     [HttpPost]
@@ -46,7 +53,6 @@ public class LegalsController : ControllerBase
     {
         var c = new Counterpart
         {
-            Id1C = data.Id1C,
             INN = data.INN,
         };
         await Context.Counterparts.AddAsync(c);
@@ -56,6 +62,7 @@ public class LegalsController : ControllerBase
             Counterpart = c,
             FullName = data.FullName,
             ShortName = data.ShortName,
+            Id1C = data.Id1C,
         };
         await Context.Legals.AddAsync(l);
 
@@ -65,9 +72,9 @@ public class LegalsController : ControllerBase
     }
 
     [HttpPatch("{id}")]
-    public async Task<ActionResult<object>> Update(long id, UpdataLegalDto data)
+    public async Task<ActionResult<object>> Update([FromRoute] long id, UpdateLegalDto data)
     {
-        var original = Context.Legals.Include(x => x.Counterpart).Where(x => x.Id == id).SingleOrDefault() ;
+        var original = await Context.Legals.Include(x => x.Counterpart).Where(x => x.Id == id).SingleOrDefaultAsync() ;
 
         if (original == null)
             return NotFound();
@@ -76,23 +83,17 @@ public class LegalsController : ControllerBase
         Counterpart c = l.Counterpart;
 
         if (!string.IsNullOrEmpty(data.ShortName))
-        {
             l.ShortName = data.ShortName;
-        }
 
         if (!string.IsNullOrEmpty(data.FullName))
-        {
             l.FullName = data.FullName;
-        }
 
-        if (!string.IsNullOrEmpty(data.INN))
-        {
-            c.INN = data.INN;
-        }
         if (!string.IsNullOrEmpty(data.Id1C))
-        {
-            c.Id1C = data.Id1C;
-        }
+            l.Id1C = data.Id1C;
+
+        
+        if (!string.IsNullOrEmpty(data.INN))
+            c.INN = data.INN;
 
         Context.Legals.Update(l);
         Context.Counterparts.Update(c);
@@ -103,7 +104,7 @@ public class LegalsController : ControllerBase
     }
 
     [HttpDelete("{id}")]
-    public async Task<ActionResult> Delete(long id)
+    public async Task<ActionResult> Delete([FromRoute] long id)
     {
         var c = await Context.Counterparts.SingleAsync(x => x.Id == id);
         if (c == null)
