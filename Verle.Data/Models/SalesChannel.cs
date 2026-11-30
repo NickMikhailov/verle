@@ -14,6 +14,6 @@ public class SalesChannel
     [Display(Name = "Название")]
     public string Name { get; set; } = string.Empty;
 
-    public long ParentId { get; set; }
+    public long? ParentId { get; set; }
     public SalesChannel? Parent { get; set; }
 }

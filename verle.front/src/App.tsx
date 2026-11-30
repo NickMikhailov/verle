@@ -6,6 +6,7 @@ import { Provider } from 'react-redux'
 import Nomenclatura from './features/nomenclatura/Nomenclatura';
 import Brands from './features/nomenclatura/brands/Brands';
 import NomenclaturaClassesTree from './features/nomenclatura/NomenclaturaClassesTree';
+import SalesChannelsTree from './features/sales/SalesChannelsTree';
 
 type MenuItem = Required<MenuProps>['items'][number] & {
   component?: ReactNode,
@@ -31,6 +32,17 @@ const items: MenuItem[] = [
         label: 'Номенклатура',
         key: 'nomenclatura',
         component: <Nomenclatura />,
+      },
+    ]
+  },
+  {
+    label: 'Контрагенты',
+    key: 'сс',
+    children: [
+      {
+        label: 'Каналы продаж',
+        key: 'sales_channels',
+        component: <SalesChannelsTree />,
       },
     ]
   },

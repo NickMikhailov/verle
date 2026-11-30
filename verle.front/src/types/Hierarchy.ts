@@ -1,18 +1,13 @@
 import type { DataNode } from 'antd/es/tree';
+import type { Hierarchy } from './shared.types';
 
-export interface NomenclaturaClass {
-  id: number;
-  parentId?: number;
-  name: string;
-}
-
-export interface NomenclaturaNode extends DataNode, NomenclaturaClass {
-  children?: NomenclaturaNode[];
+export interface HierarchyNode extends DataNode, Hierarchy {
+  children?: HierarchyNode[];
 };
 
-export function buildNomenclaturaClassesTree(data: NomenclaturaClass[]): NomenclaturaNode[] {
-  const map = new Map<number, NomenclaturaNode & { children?: NomenclaturaNode[] }>();
-  const root: NomenclaturaNode = {
+export function buildHierarchyTree(data: Hierarchy[]): HierarchyNode[] {
+  const map = new Map<number, HierarchyNode & { children?: HierarchyNode[] }>();
+  const root: HierarchyNode = {
     id: 0,
     key: 0,
     name: 'Все',

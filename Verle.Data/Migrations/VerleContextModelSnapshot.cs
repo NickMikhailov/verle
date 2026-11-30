@@ -816,7 +816,7 @@ namespace Verle.Data.Migrations
                         .HasColumnType("character varying(255)")
                         .HasColumnName("name");
 
-                    b.Property<long>("ParentId")
+                    b.Property<long?>("ParentId")
                         .HasColumnType("bigint")
                         .HasColumnName("parent_id");
 
@@ -1107,7 +1107,6 @@ namespace Verle.Data.Migrations
                         .WithMany()
                         .HasForeignKey("ParentId")
                         .OnDelete(DeleteBehavior.ClientCascade)
-                        .IsRequired()
                         .HasConstraintName("fk_sales_channels_sales_channels_parent_id");
 
                     b.Navigation("Parent");

@@ -1,8 +1,7 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { baseQuery } from './baseQuery';
 import type { Brand } from '../types/Brand';
-import type { NomenclaturaClass } from '../types/NomenclaturaClass';
-import type { DictionaryRecord } from '../types/shared.types';
+import type { DictionaryRecord, Hierarchy } from '../types/shared.types';
 import type { Nomenclatura } from '../types/Nomenclatura';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -10,7 +9,7 @@ export function createVerleApi() {
   return createApi({
     reducerPath: 'api',
     baseQuery,
-    tagTypes: ['Brands', 'NomenclaturaClasses', 'BrandGroups', 'Nomenclatura'],
+    tagTypes: ['Brands', 'NomenclaturaClasses', 'BrandGroups', 'Nomenclatura', 'SalesChannels'],
     endpoints: (builder) => ({
       getBrandGroups: builder.query<DictionaryRecord[], void>({
         query: () => `brandGroups`,
@@ -53,17 +52,17 @@ export function createVerleApi() {
         invalidatesTags: ['Brands']
       }),
 
-      getNomenclaturaClasses: builder.query<NomenclaturaClass[], void>({
+      getNomenclaturaClasses: builder.query<Hierarchy[], void>({
         query: () => `NomenclaturaClass`,
         providesTags: ['NomenclaturaClasses'],
       }),
 
-      getNomenclaturaClass: builder.query<NomenclaturaClass, number>({
+      getNomenclaturaClass: builder.query<Hierarchy, number>({
         query: (id) => `NomenclaturaClass/${id}`,
         providesTags: ['NomenclaturaClasses'],
       }),
 
-      createNomenclaturaClass: builder.mutation<NomenclaturaClass, Omit<NomenclaturaClass, 'id'>>({
+      createNomenclaturaClass: builder.mutation<Hierarchy, Omit<Hierarchy, 'id'>>({
         query: ({ ...newGroup }) => ({
           url: 'NomenclaturaClass',
           method: 'POST',
@@ -72,7 +71,7 @@ export function createVerleApi() {
         invalidatesTags: ['NomenclaturaClasses']
       }),
 
-      updateNomenclaturaClass: builder.mutation <NomenclaturaClass, NomenclaturaClass>({
+      updateNomenclaturaClass: builder.mutation<Hierarchy, Hierarchy>({
         query: ({ ...data }) => ({
           url: `NomenclaturaClass/${data.id}`,
           method: 'PATCH',
@@ -88,6 +87,46 @@ export function createVerleApi() {
         }),
         //invalidatesTags: ['NomenclaturaClasses']
       }),
+
+
+      getSalesChannels: builder.query<Hierarchy[], void>({
+        query: () => `SalesChannel`,
+        providesTags: ['SalesChannels'],
+      }),
+
+      getSalesChannel: builder.query<Hierarchy, number>({
+        query: (id) => `SalesChannel/${id}`,
+        providesTags: ['SalesChannels'],
+      }),
+
+      createSalesChannel: builder.mutation<Hierarchy, Omit<Hierarchy, 'id'>>({
+        query: (data) => ({
+          url: 'SalesChannel',
+          method: 'POST',
+          body: data
+        }),
+        invalidatesTags: ['SalesChannels']
+      }),
+
+      updateSalesChannel: builder.mutation<Hierarchy, Hierarchy>({
+        query: (data) => ({
+          url: `SalesChannel/${data.id}`,
+          method: 'PATCH',
+          body: data,
+        }),
+        //invalidatesTags: ['SalesChannels']
+      }),
+
+      deleteSalesChannel: builder.mutation<void, number>({
+        query: (id) => ({
+          url: `SalesChannel/${id}`,
+          method: 'DELETE',
+        }),
+        //invalidatesTags: ['SalesChannels']
+      }),
+
+
+
 
       getNomenclaturas: builder.query<Nomenclatura[], void>({
         query: () => `Nomenclatura`,
@@ -137,11 +176,19 @@ export const {
   useUpdateBrandMutation,
   useDeleteBrandMutation,
   useCreateBrandMutation,
+
+  useGetSalesChannelsQuery,
+  useGetSalesChannelQuery,
+  useCreateSalesChannelMutation,
+  useUpdateSalesChannelMutation,
+  useDeleteSalesChannelMutation,
+
   useGetNomenclaturaClassQuery,
   useGetNomenclaturaClassesQuery,
   useCreateNomenclaturaClassMutation,
   useUpdateNomenclaturaClassMutation,
   useDeleteNomenclaturaClassMutation,
+
   useGetNomenclaturaQuery,
   useGetNomenclaturasQuery,
   useUpdateNomenclaturaMutation,
