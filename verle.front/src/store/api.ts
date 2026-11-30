@@ -3,13 +3,21 @@ import { baseQuery } from './baseQuery';
 import type { Brand } from '../types/Brand';
 import type { DictionaryRecord, Hierarchy } from '../types/shared.types';
 import type { Nomenclatura } from '../types/Nomenclatura';
+import type { Legal } from '../types/Counterparts';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function createVerleApi() {
   return createApi({
     reducerPath: 'api',
     baseQuery,
-    tagTypes: ['Brands', 'NomenclaturaClasses', 'BrandGroups', 'Nomenclatura', 'SalesChannels'],
+    tagTypes: [
+      'Brands',
+      'NomenclaturaClasses',
+      'BrandGroups',
+      'Nomenclatura',
+      'SalesChannels',
+      'Legals',
+    ],
     endpoints: (builder) => ({
       getBrandGroups: builder.query<DictionaryRecord[], void>({
         query: () => `brandGroups`,
@@ -36,10 +44,10 @@ export function createVerleApi() {
       }),
 
       createBrand: builder.mutation<Brand, Omit<Brand, 'id'>>({
-        query: ({ ...newBrand }) => ({
+        query: (data) => ({
           url: 'brands',
           method: 'POST',
-          body: newBrand,
+          body: data,
         }),
         invalidatesTags: ['Brands']
       }),
@@ -72,7 +80,7 @@ export function createVerleApi() {
       }),
 
       updateNomenclaturaClass: builder.mutation<Hierarchy, Hierarchy>({
-        query: ({ ...data }) => ({
+        query: (data) => ({
           url: `NomenclaturaClass/${data.id}`,
           method: 'PATCH',
           body: data,
@@ -136,7 +144,7 @@ export function createVerleApi() {
       }),
 
       createNomenclatura: builder.mutation<Nomenclatura, Omit<Nomenclatura, 'id'>>({
-        query: ({ ...data }) => ({
+        query: (data) => ({
           url: 'Nomenclatura',
           method: 'POST',
           body: data,
@@ -144,8 +152,8 @@ export function createVerleApi() {
         invalidatesTags: ['Nomenclatura']
       }),
 
-      updateNomenclatura: builder.mutation<Nomenclatura, Nomenclatura>({
-        query: ({ ...data }) => ({
+      updateNomenclatura: builder.mutation<Nomenclatura, Omit<Partial<Nomenclatura>, 'id' > & { id: number }>({
+        query: (data) => ({
           url: `Nomenclatura/${data.id}`,
           method: 'PATCH',
           body: data,
@@ -160,6 +168,46 @@ export function createVerleApi() {
         }),
         invalidatesTags: ['Nomenclatura']
       }),
+
+
+
+
+      getLegals: builder.query<Legal[], void>({
+        query: () => `Legals`,
+        providesTags: ['Legals'],
+      }),
+
+      getLegal: builder.query<Legal, number>({
+        query: (id) => `Legals/${id}`,
+        providesTags: ['Legals'],
+      }),
+
+      createLegal: builder.mutation<Legal, Omit<Legal, 'id'>>({
+        query: (data) => ({
+          url: 'Legals',
+          method: 'POST',
+          body: data,
+        }),
+        invalidatesTags: ['Legals']
+      }),
+
+      updateLegal: builder.mutation<Legal, Omit<Partial<Legal>, 'id'> & {id: number}>({
+        query: (data) => ({
+          url: `Legals/${data.id}`,
+          method: 'PATCH',
+          body: data,
+        }),
+        invalidatesTags: ['Legals']
+      }),
+
+      deleteLegal: builder.mutation<void, number>({
+        query: (id) => ({
+          url: `Legals/${id}`,
+          method: 'DELETE',
+        }),
+        invalidatesTags: ['Legals']
+      }),
+
     }),
   });
 }
@@ -191,6 +239,12 @@ export const {
   useUpdateNomenclaturaMutation,
   useDeleteNomenclaturaMutation,
   useCreateNomenclaturaMutation,
+
+  useGetLegalsQuery,
+  useGetLegalQuery,
+  useUpdateLegalMutation,
+  useDeleteLegalMutation,
+  useCreateLegalMutation,
 } = api;
 
 export type TimelineApi = typeof api;

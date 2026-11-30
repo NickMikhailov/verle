@@ -7,6 +7,7 @@ import Nomenclatura from './features/nomenclatura/Nomenclatura';
 import Brands from './features/nomenclatura/brands/Brands';
 import NomenclaturaClassesTree from './features/nomenclatura/NomenclaturaClassesTree';
 import SalesChannelsTree from './features/sales/SalesChannelsTree';
+import Legals from './features/counterparts/Legals';
 
 type MenuItem = Required<MenuProps>['items'][number] & {
   component?: ReactNode,
@@ -36,13 +37,24 @@ const items: MenuItem[] = [
     ]
   },
   {
-    label: 'Контрагенты',
+    label: 'Продажи',
     key: 'сс',
     children: [
       {
         label: 'Каналы продаж',
         key: 'sales_channels',
         component: <SalesChannelsTree />,
+      },
+    ]
+  },
+  {
+    label: 'Контрагенты',
+    key: 'counterparts',
+    children: [
+      {
+        label: 'Юр.лица',
+        key: 'legals',
+        component: <Legals />,
       },
     ]
   },
