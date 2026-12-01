@@ -1,4 +1,4 @@
-import { Form, Input, Modal, Select, Spin, type FormProps, } from "antd";
+import { Form, Input, Modal, Spin, type FormProps, } from "antd";
 import { useForm } from "antd/es/form/Form";
 import type { Legal } from "../../types/Counterparts";
 import { useGetLegalQuery, useUpdateLegalMutation, useCreateLegalMutation } from "../../store/api";
@@ -10,17 +10,9 @@ function LegalEdit({ id, onOk, onCancel }: { id: number, onOk: () => void, onCan
 
   const onFinish: FormProps<Legal>['onFinish'] = async (values) => {
     if (id > 0) {
-      await updateLegal({
-        ...data,
-        id: id,
-        groupId: values['groupId'],
-        name: values['name']
-      });
+      await updateLegal(({ ...values, id: id }));
     } else {
-      await createLegal({
-        groupId: values['groupId'],
-        name: values['name']
-      });
+      await createLegal(values);
     }
 
     onOk();

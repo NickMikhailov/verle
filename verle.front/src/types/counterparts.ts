@@ -9,3 +9,11 @@ export interface Legal extends Counterpart {
   shortName?: string,
   id1C?: string,
 }
+
+export interface Client {
+  id: number,
+  name: string,
+  salesChannelId?: number,
+  salesChannelName?: string,
+  legalIds: number[],
+}

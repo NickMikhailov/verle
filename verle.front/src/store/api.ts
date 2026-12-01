@@ -1,9 +1,9 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { baseQuery } from './baseQuery';
-import type { Brand } from '../types/Brand';
 import type { DictionaryRecord, Hierarchy } from '../types/shared.types';
-import type { Nomenclatura } from '../types/Nomenclatura';
-import type { Legal } from '../types/Counterparts';
+import type { Brand } from '../types/brand';
+import type { Nomenclatura } from '../types/nomenclatura';
+import type { Client, Legal } from '../types/counterparts';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function createVerleApi() {
@@ -169,9 +169,6 @@ export function createVerleApi() {
         invalidatesTags: ['Nomenclatura']
       }),
 
-
-
-
       getLegals: builder.query<Legal[], void>({
         query: () => `Legals`,
         providesTags: ['Legals'],
@@ -203,6 +200,44 @@ export function createVerleApi() {
       deleteLegal: builder.mutation<void, number>({
         query: (id) => ({
           url: `Legals/${id}`,
+          method: 'DELETE',
+        }),
+        invalidatesTags: ['Legals']
+      }),
+
+
+
+      getClients: builder.query<Client[], void>({
+        query: () => `Clients`,
+        providesTags: ['Legals'],
+      }),
+
+      getClient: builder.query<Client, number>({
+        query: (id) => `Clients/${id}`,
+        providesTags: ['Legals'],
+      }),
+
+      createClient: builder.mutation<Client, Omit<Client, 'id'>>({
+        query: (data) => ({
+          url: 'Clients',
+          method: 'POST',
+          body: data,
+        }),
+        invalidatesTags: ['Legals']
+      }),
+
+      updateClient: builder.mutation<Client, Omit<Partial<Client>, 'id'> & { id: number }>({
+        query: (data) => ({
+          url: `Clients/${data.id}`,
+          method: 'PATCH',
+          body: data,
+        }),
+        invalidatesTags: ['Legals']
+      }),
+
+      deleteClient: builder.mutation<void, number>({
+        query: (id) => ({
+          url: `Clients/${id}`,
           method: 'DELETE',
         }),
         invalidatesTags: ['Legals']
@@ -245,6 +280,12 @@ export const {
   useUpdateLegalMutation,
   useDeleteLegalMutation,
   useCreateLegalMutation,
+
+  useGetClientsQuery,
+  useGetClientQuery,
+  useUpdateClientMutation,
+  useDeleteClientMutation,
+  useCreateClientMutation,
 } = api;
 
 export type TimelineApi = typeof api;
