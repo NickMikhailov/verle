@@ -184,7 +184,14 @@ public class SalesImportService
             .ToList();
 
         // Проверяем справочники только для новых продаж.
-        var counterparts = await _context.Counterparts
+        var counterparts = await (
+            from c in _context.Counterparts
+            join l in _context.Legals on c.Id equals l.Id
+            select new
+            {
+                c.Id,
+                l.Id1C
+            })
             .AsNoTracking()
             .Where(item => counterpartCodes.Contains(item.Id1C))
             .Select(item => new

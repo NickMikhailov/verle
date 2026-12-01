@@ -135,18 +135,8 @@ namespace Verle.Data.Migrations
                         .HasColumnType("character varying(12)")
                         .HasColumnName("inn");
 
-                    b.Property<string>("Id1C")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)")
-                        .HasColumnName("id1c");
-
                     b.HasKey("Id")
                         .HasName("pk_counterparts");
-
-                    b.HasIndex("Id1C")
-                        .IsUnique()
-                        .HasDatabaseName("ux_counterpart_id1c");
 
                     b.ToTable("counterparts", (string)null);
                 });
@@ -321,6 +311,12 @@ namespace Verle.Data.Migrations
                         .HasColumnType("character varying(255)")
                         .HasColumnName("full_name");
 
+                    b.Property<string>("Id1C")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnName("id1c");
+
                     b.Property<string>("ShortName")
                         .HasMaxLength(255)
                         .HasColumnType("character varying(255)")
@@ -328,6 +324,10 @@ namespace Verle.Data.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_legals");
+
+                    b.HasIndex("Id1C")
+                        .IsUnique()
+                        .HasDatabaseName("ux_legal_id1c");
 
                     b.ToTable("legals", (string)null);
                 });

@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Tree, Spin, Dropdown, type InputRef, Input, type TreeProps } from 'antd';
 import modal from 'antd/es/modal';
-import { buildHierarchyTree, type HierarchyNode } from '../types/Hierarchy';
 import type { Hierarchy } from '../types/shared.types';
 import type {
   TypedUseMutationResult,
@@ -9,6 +8,7 @@ import type {
   TypedMutationTrigger
 } from '@reduxjs/toolkit/query/react';
 import type { BaseQueryFn } from '@reduxjs/toolkit/query';
+import { buildHierarchyTree, type HierarchyNode } from '../types/hierarchy';
 
 const removeNode = (nodes: HierarchyNode[], id: number): HierarchyNode[] => {
   return nodes

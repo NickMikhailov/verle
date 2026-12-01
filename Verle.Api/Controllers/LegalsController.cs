@@ -72,7 +72,7 @@ public class LegalsController : ControllerBase
     }
 
     [HttpPatch("{id}")]
-    public async Task<ActionResult<object>> Update([FromRoute] long id, UpdateLegalDto data)
+    public async Task<ActionResult<object>> Update([FromRoute] long id, LegalUpdateDto data)
     {
         var original = await Context.Legals.Include(x => x.Counterpart).Where(x => x.Id == id).SingleOrDefaultAsync() ;
 
